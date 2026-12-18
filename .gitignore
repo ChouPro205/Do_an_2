@@ -1,0 +1,22 @@
+# Ket qua build
+build/
+*.o
+*.elf
+*.hex
+*.map
+*.lst
+*.a
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editor / he dieu hanh
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# File tam cua Word/Excel khi dang mo
+~$*
