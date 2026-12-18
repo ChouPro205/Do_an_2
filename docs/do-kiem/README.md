@@ -10,11 +10,11 @@ Các tiêu chí TC1–TC6 lấy từ bản kế hoạch đã đăng ký. Ô kế
 
 > Kế hoạch: *Sơ đồ nguyên lý vượt ERC và PCB vượt DRC; file thiết kế, Gerber và BOM được lưu đầy đủ.*
 
-PCB và sơ đồ nguyên lý tham khảo do GVHD cung cấp, sinh viên không tự thiết kế lại. Phần có thể nộp: sơ đồ tham khảo (bản của GVHD), [bảng chân](../hardware/pinout.md) và [BOM](../hardware/bom.md) đã đối chiếu với bo thật.
+PCB và sơ đồ nguyên lý tham khảo do GVHD cung cấp, sinh viên không tự thiết kế lại. Phần có thể nộp: ảnh sơ đồ nguyên lý và PCB của GVHD, [bảng chân](../hardware/pinout.md) và [BOM](../hardware/bom.md) đã đối chiếu với bo thật.
 
 | Hạng mục | Kết quả |
 |---|---|
-| Sơ đồ nguyên lý tham khảo | ☐ đã thêm vào `docs/hardware/` |
+| Sơ đồ nguyên lý và PCB tham khảo | ☑ [docs/hardware](../hardware/README.md) |
 | BOM đối chiếu với bo thật | ☐ |
 | Bảng phân bổ chân | ☐ |
 

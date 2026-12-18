@@ -34,7 +34,7 @@ Mỗi lần làm việc với KIT thì thêm một mục ở **đầu** danh sá
 ### 03/12/2026 – Nạp chương trình lần đầu thành công
 
 - Công cụ: USBasp + avrdude (lấy từ gói Arduino AVR của Arduino IDE). Driver USBasp cài bằng Zadig (libusbK).
-- Những lần thử đầu tiên avrdude báo lỗi không nhận chip. Sau khi kiểm tra lại phần cứng thì nạp được (chi tiết: [lỗi 01](loi-va-khac-phuc.md#lỗi-01--avrdude-không-nhận-chip)).
+- Chip của em đọc ID và nạp bình thường ngay. Khi thử nạp hộ chip của một bạn khác trên cùng KIT thì avrdude báo `target doesn't answer` (lỗi ở chip đó, không phải ở KIT; xem [lỗi 01](loi-va-khac-phuc.md)).
 - Đọc chip ID `1E 94 03`, fuse `LFUSE = 0xE1`, `HFUSE = 0x99` (mặc định, RC nội 1 MHz, JTAG bật). Quyết định **chưa đổi fuse**.
 - Nạp `tests/test_kit` thành công. *(bổ sung: khối nào đã chạy đúng – LED 7 thanh, LED đơn, nút, biến trở, UART)*
 

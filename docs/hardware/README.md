@@ -2,7 +2,21 @@
 
 PCB 2 lớp và sơ đồ nguyên lý tham khảo do GVHD cung cấp. Phần em làm: chuẩn bị linh kiện, hàn, kiểm tra từng khối, lắp thêm ngoại vi ngoài (LCD, bàn phím, còi, USB-UART).
 
-> **Sơ đồ nguyên lý:** đặt file sơ đồ tham khảo của GVHD vào thư mục này (ví dụ `so-do-nguyen-ly.pdf`). Bảng chân bên dưới được đối chiếu từ sơ đồ đó và kiểm tra lại trên bo thật.
+Bảng chân trong [pinout.md](pinout.md) được đối chiếu từ sơ đồ này và kiểm tra lại trên bo thật.
+
+## Sơ đồ nguyên lý (GVHD cung cấp)
+
+![Sơ đồ nguyên lý](so-do-nguyen-ly.png)
+
+## PCB (GVHD cung cấp)
+
+| PCB 2 lớp | Mô hình 3D |
+|---|---|
+| ![PCB 2D](pcb-2d.png) | ![PCB 3D](pcb-3d.png) |
+
+## Bo thực tế sau khi hàn
+
+![KIT sau khi hàn](../images/kit-mat-tren.jpg)
 
 ## Sơ đồ khối
 

@@ -16,6 +16,8 @@
 
 Repo này lưu toàn bộ quá trình làm đồ án: mã nguồn, tài liệu phần cứng, ghi chép kiến thức, nhật ký theo tuần, lỗi gặp phải và cách sửa, số liệu đo kiểm.
 
+**Tình trạng (18/12/2026):** KIT đã hàn xong và nạp chương trình thành công qua ISP. Thư viện driver và 12 bài mẫu đã viết xong, build không lỗi, hiện đang thử lần lượt từng bài trên KIT. Tiến độ cập nhật ở [nhật ký](docs/nhat-ky/README.md) và bảng bên dưới.
+
 ### Mục tiêu (theo kế hoạch đã đăng ký)
 
 - Hoàn thiện KIT phát triển ATmega16 phục vụ học tập và thực hành hệ nhúng cơ bản.
@@ -35,6 +37,19 @@ Repo này lưu toàn bộ quá trình làm đồ án: mã nguồn, tài liệu p
 | Gắn ngoài | Bàn phím 4x4 (PA1–PA7 + PB0), còi qua transistor (PD4) |
 
 Chi tiết: [bảng chân](docs/hardware/pinout.md) · [BOM](docs/hardware/bom.md) · [lắp ngoại vi](docs/hardware/lap-ngoai-vi.md) · [kiểm tra sau khi hàn](docs/hardware/kiem-tra-sau-han.md)
+
+### Sơ đồ nguyên lý và PCB
+
+Sơ đồ nguyên lý và PCB tham khảo do GVHD cung cấp (thiết kế trên Altium).
+
+<p align="center"><img src="docs/hardware/so-do-nguyen-ly.png" width="900" alt="Sơ đồ nguyên lý KIT ATmega16"><br><i>Sơ đồ nguyên lý</i></p>
+
+<table>
+<tr>
+<td align="center"><img src="docs/hardware/pcb-2d.png" width="440" alt="PCB 2 lớp"><br><i>PCB 2 lớp</i></td>
+<td align="center"><img src="docs/hardware/pcb-3d.png" width="440" alt="Mô hình 3D"><br><i>Mô hình 3D</i></td>
+</tr>
+</table>
 
 ## Cấu trúc thư mục
 
@@ -71,7 +86,26 @@ powershell -ExecutionPolicy Bypass -File tools\flash.ps1 firmware\labs\01_gpio_l
 
 Trên Linux hoặc Git Bash có make: `cd firmware && make LAB=labs/01_gpio_led flash`.
 
-> Trước khi nạp: chỉ cấp **một** nguồn 5 V (đã cắm adapter thì bỏ jumper cấp nguồn trên USBasp), cáp ISP đúng chiều (chân 1 = MOSI). Quy trình đầy đủ: [nạp ISP](docs/kien-thuc/02-nap-isp-usbasp.md).
+## Quy tắc nạp an toàn
+
+Những quy tắc này để chip không bị khóa và mạch không bị hỏng. Giải thích chi tiết: [fuse](docs/kien-thuc/01-fuse-va-xung-clock.md), [nạp ISP](docs/kien-thuc/02-nap-isp-usbasp.md), [lưu ý khi viết code](docs/kien-thuc/03-luu-y-phan-cung-khi-viet-code.md).
+
+**Trước khi nạp**
+1. Chip cắm đúng chiều. Cáp ISP đúng chiều: chân 1 là MOSI, chân 2 là VCC.
+2. Chỉ cấp **một** nguồn 5 V. Đã cắm adapter thì bỏ jumper cấp nguồn trên USBasp, và không lấy 5 V từ module USB-UART.
+3. Đọc chip ID trước (`flash.ps1 -Read`). Phải thấy `1E 94 03`. Báo lỗi thì dừng lại, không nạp tiếp.
+
+**Khi nạp**
+- Chỉ ghi Flash (Chip Erase + Program Flash + Verify). **Không** tích Program Fuse hoặc Program Lock. `tools/flash.ps1` không bao giờ ghi fuse.
+- Fuse hiện tại để nguyên mặc định `LFUSE = 0xE1`, `HFUSE = 0x99` (RC nội 1 MHz). Code build với `F_CPU = 1000000UL`.
+- Không chọn External Clock (CKSEL = 0000), thạch anh tần số thấp hay RC ngoài. Không đụng vào bit SPIEN. Nếu ghi sai mấy fuse này thì chip không nạp ISP được nữa.
+- Nếu sau này đổi sang thạch anh 8 MHz thì chỉ dùng đúng `LFUSE = 0xFF`, `HFUSE = 0xD9`, gõ thẳng giá trị hex. Đọc fuse cũ ra trước khi ghi, và không rút cáp khi đang ghi fuse.
+- Trong ProGISP: khi đổi loại chip, khung Fuse hiện giá trị mặc định của phần mềm chứ không phải fuse thật trong chip. Phải xem lại danh sách thao tác trước khi bấm Auto.
+
+**Trong code**
+- PB1–PB4 (nút nhấn nối thẳng GND) và PA0 (biến trở nối thẳng) **không bao giờ đặt làm output**.
+- PD5 (RW của LCD) luôn giữ mức 0. Không dùng LED 7 thanh và LCD cùng lúc: rút JP2 khi dùng LCD.
+- Code không được tự ghi fuse hoặc lock bit.
 
 ## Danh sách bài thực hành
 

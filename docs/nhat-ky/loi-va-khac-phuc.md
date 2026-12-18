@@ -4,13 +4,13 @@ Mỗi lỗi ghi theo mẫu: hiện tượng → nguyên nhân → cách sửa �
 
 ---
 
-## Lỗi 01 – avrdude không nhận chip
+## Lỗi 01 – avrdude báo `target doesn't answer` khi thử chip của bạn khác
 
-- **Ngày:** trước 03/12/2026
-- **Hiện tượng:** avrdude báo `target doesn't answer` / không đọc được signature.
-- **Nguyên nhân:** *(bổ sung: lỗi nằm ở đâu: mối hàn, đế IC, cáp ISP, nguồn…)*
-- **Cách sửa:** kiểm tra lại phần cứng *(ghi cụ thể đã kiểm tra / sửa gì)*. Sau đó đọc được signature `1E 94 03`.
-- **Bài học:** trước khi nạp phải đọc chip ID. Đọc không được thì dừng lại kiểm tra phần cứng theo thứ tự: nguồn 5 V → chân RESET → cáp ISP đúng chiều → mối hàn các chân MOSI/MISO/SCK.
+- **Ngày:** khoảng 03/12/2026
+- **Hiện tượng:** cắm chip ATmega16 của một bạn khác vào KIT của em để thử nạp hộ thì avrdude báo `target doesn't answer`, không đọc được signature.
+- **Kiểm tra:** cắm lại chip của em vào cùng KIT, cùng USBasp, cùng cáp thì đọc được `1E 94 03` và nạp bình thường. Như vậy KIT, mạch nạp và cáp đều tốt, lỗi nằm ở chip kia (có thể fuse clock đã bị đặt sai hoặc chip hỏng).
+- **Kết luận:** KIT và chip của em không có lỗi. Chip của bạn được trả lại để bạn tự kiểm tra (thử SCK chậm hơn, hoặc cấp xung ngoài vào XTAL1 nếu bị khóa clock).
+- **Bài học:** khi ISP không nhận, cách khoanh vùng nhanh nhất là thay lần lượt từng phần bằng phần đã biết là tốt (chip, cáp, mạch nạp, bo). Trước khi nạp luôn đọc chip ID, đọc không được thì dừng lại, không cố ghi.
 
 ## Lỗi 02 – Windows không nhận USBasp
 
