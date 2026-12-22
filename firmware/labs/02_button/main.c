@@ -1,7 +1,7 @@
 /*
  * Bai 02 - GPIO input: nut nhan + chong doi
  *
- * B1..B4 (PB1..PB4) noi thang GND, co R3 10k keo len -> nhan = muc 0.
+ * PB1..PB4 (chan PB0..PB3) noi thang GND, co R3 10k keo len -> nhan = muc 0.
  * Chan nut luon la INPUT.
  *
  *   B1: bat/tat LED5      B2: bat/tat LED6

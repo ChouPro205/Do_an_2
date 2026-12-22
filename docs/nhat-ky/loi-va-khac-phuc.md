@@ -23,7 +23,33 @@ Mỗi lỗi ghi theo mẫu: hiện tượng → nguyên nhân → cách sửa �
 
 - **Hiện tượng:** *(nếu có gặp, ghi lại)*
 - **Nguyên nhân:** chip chạy RC nội 1 MHz, mà SCK của ISP phải nhỏ hơn F_CPU/4 = 250 kHz. Thêm vào đó, tụ C7 10 µF ở chân RESET làm sườn reset chậm.
-- **Cách sửa:** luôn nạp với `-B 32` (SCK khoảng 30 kHz). Đã đưa vào `tools/flash.ps1`.
+- **Cách sửa:** luôn nạp với `-B 32` (SCK khoảng 16–30 kHz). Đã đưa vào `tools/flash.ps1`.
+
+## Lỗi 04 – LCD 1602 I2C sáng đèn nền nhưng không hiển thị chữ
+
+- **Ngày:** 22/12/2026
+- **Hiện tượng:** sau khi lắp LCD 1602 gắn module I2C PCF8574 (`PC0=SCL`, `PC1=SDA`, rút `JP2`) và nạp `08_lcd` / `test_lcd_i2c`, đèn nền LCD sáng và nháy đúng 3 lần (xác nhận giao tiếp I2C thành công), nhưng xoay biến trở nhiều vòng màn hình vẫn trống, không hiện chữ hay hàng ô vuông.
+- **Nguyên nhân:** gồm hai nguyên nhân:
+  1. Trong `lcd_write_nibble()` ban đầu xuất tín hiệu `RS` và `EN=1` trong cùng một byte I2C (`t_AS = 0 ns`, không đảm bảo thời gian thiết lập địa chỉ theo datasheet HD44780).
+  2. Xoay nhầm biến trở xanh đa vòng `VR1` trên bo mạch chính (dùng cho đầu vào ADC `PA0`) thay vì biến trở xanh ở mặt sau module I2C PCF8574.
+- **Cách sửa:** tách `lcd_write_nibble()` thành 3 bước ghi PCF8574 (`RS/D4–D7` trước → bật `EN=1` → hạ `EN=0`), dùng `test_lcd_i2c` nháy đèn nền 3 lần để khoanh vùng bus I2C, sau đó xoay đúng biến trở trên module I2C đến khi chữ hiển thị sắc nét.
+- **Bài học:** khi LCD I2C không hiện chữ, cần kiểm tra tách biệt bus I2C (nháy backlight) với độ tương phản phần cứng; biến trở tương phản nằm trên chính module I2C chứ không phải `VR1` trên KIT.
+
+## Lỗi 05 – Lệch chân 4 nút nhấn `PB1–PB4` giữa ghi chép ban đầu và bo mạch thật
+
+- **Ngày:** 22/12/2026
+- **Hiện tượng:** khi kiểm thử `08_lcd` (mã cũ gán nút 1 là `PB1`), bấm nút in `PB1` trên bo không có tác dụng, còn bấm nút `PB2` thì mới đổi màn hình.
+- **Nguyên nhân:** trên bo mạch thực tế (`SET HUST`), 4 nút nhấn in nhãn `PB1–PB4` được nối vào chân **`PB0–PB3`** (chân 1–4 của ATmega16A), không phải `PB1–PB4` như ghi chép ban đầu; chân `PB4` (chân 5) mới là chân trống.
+- **Cách sửa:** sửa `BTN1..BTN4` sang `PB0..PB3` (`BTN_MASK = 0x0F`) trong `firmware/common/board.h`, dời cột C4 của bàn phím ma trận 4×4 từ `PB0` sang chân trống `PB4` (`J4` chân 5), cập nhật ngắt `INT2` (`PB2`) tương ứng nút `PB3` trong `04_ext_int`, đồng bộ `test_kit` và tài liệu `pinout.md`, `lap-ngoai-vi.md`, `README.md`. Build sạch 16/16 chương trình.
+- **Bài học:** luôn kiểm chứng trực tiếp từng nút/chân trên bo thật và tập trung định nghĩa chân vào một file duy nhất (`board.h`) để sửa một chỗ đồng bộ toàn dự án.
+
+## Lỗi 06 – Cảm biến DHT22 báo `Sai checksum!` chập chờn ở xung nhịp 1 MHz
+
+- **Ngày:** 22/12/2026
+- **Hiện tượng:** nối cảm biến DHT22 vào `PC7` (`J5` chân 8) và nạp `13_dht_lcd`, màn hình thường báo `Sai checksum!`; khi bấm `PB1` đổi màn hình thì đôi lúc đọc đúng một lần rồi lại quay về `Sai checksum!`.
+- **Nguyên nhân:** MCU đang chạy RC nội `F_CPU = 1 MHz` (1 chu kỳ = 1 µs). Phiên bản driver đầu tiên dùng hàm phụ `wait_level()` kết hợp đọc bộ đếm 16 bit `TCNT1`, làm phát sinh độ trễ gọi hàm khoảng 20–25 µs cho mỗi bit. Xung mức cao ~70 µs (bit `1` của DHT22) bị hụt thời gian đo xuống sát ngưỡng phân biệt 45 µs, gây sai bit và sai checksum ngẫu nhiên.
+- **Cách sửa:** viết lại vòng đọc 40 bit nội tuyến trực tiếp trong `dht_read()` (không gọi hàm con), dùng bộ đếm 8 bit `Timer2` (`TCNT2`, prescaler = 1 ở 1 MHz → 1 tick = 1 µs, đọc bằng một lệnh duy nhất) với ngưỡng `48 µs` và chu kỳ đọc `2,5 s` (lớn hơn tối thiểu `2 s` của DHT22). Nạp lại kiểm thử hiển thị nhiệt độ và độ ẩm ổn định liên tục.
+- **Bài học:** với giao thức 1-Wire nhạy thời gian cỡ vài chục µs trên AVR chạy 1 MHz, tránh gọi hàm phụ và đọc thanh ghi 16 bit trong vòng lặp đọc bit; ưu tiên bộ đếm 8 bit và tuân thủ chu kỳ lấy mẫu tối thiểu của cảm biến.
 
 ---
 

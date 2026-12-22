@@ -33,14 +33,14 @@
 extern uint8_t board_led_mask;
 
 /* ---------------- Nut nhan ----------------
- * B1..B4 noi thang PB1..PB4 xuong GND, R3 10k keo len VCC.
- * KHONG BAO GIO dat PB1..PB4 lam output (bam nut se chap chan xuong GND).
+ * Tren bo that SET-HUST, 4 nut PB1..PB4 noi thang PB0..PB3 xuong GND, R3 10k keo len VCC.
+ * KHONG BAO GIO dat PB0..PB3 lam output (bam nut se chap chan xuong GND).
  */
 #define BTN_PIN    PINB
-#define BTN1       (1 << PB1)
-#define BTN2       (1 << PB2)
-#define BTN3       (1 << PB3)
-#define BTN4       (1 << PB4)
+#define BTN1       (1 << PB0)    /* nut PB1 tren silkscreen */
+#define BTN2       (1 << PB1)    /* nut PB2 tren silkscreen */
+#define BTN3       (1 << PB2)    /* nut PB3 tren silkscreen (cung la INT2) */
+#define BTN4       (1 << PB3)    /* nut PB4 tren silkscreen (cung la OC0) */
 #define BTN_MASK   (BTN1 | BTN2 | BTN3 | BTN4)
 
 /* ---------------- Bien tro ----------------

@@ -1,5 +1,5 @@
 /*
- * buttons.h - doc nut B1..B4 (PB1..PB4), chong doi bang lay mau
+ * buttons.h - doc nut PB1..PB4 (chan PB0..PB3 tren bo SET-HUST), chong doi bang lay mau
  */
 #ifndef BUTTONS_H
 #define BUTTONS_H

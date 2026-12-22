@@ -15,34 +15,34 @@
 | PA6 | 34 | – | Keypad hàng R3 | |
 | PA7 | 33 | – | Keypad hàng R4 | |
 
-## Port B – header JP4 (chân 1 = PB0 … chân 8 = PB7). R3 10k kéo lên toàn bộ PB0–PB7
+## Port B – header J4 (chân 1 = PB0 … chân 8 = PB7). R3 10k kéo lên toàn bộ PB0–PB7
 
 | Chân | Chân chip | Trên KIT | Dùng trong code | Lưu ý |
 |---|:-:|---|---|---|
-| PB0 / T0 | 1 | – | Keypad cột C4 | |
-| PB1 / T1 | 2 | Nút B1 → GND | Nút | **Không bao giờ đặt output** |
-| PB2 / INT2 | 3 | Nút B2 → GND | Nút, ngắt ngoài INT2 | **Không bao giờ đặt output** |
-| PB3 / OC0 | 4 | Nút B3 → GND | Nút | **Không bao giờ đặt output**, vì vậy không dùng được PWM OC0 |
-| PB4 / SS | 5 | Nút B4 → GND | Nút | **Không bao giờ đặt output** |
+| PB0 / T0 | 1 | Nút PB1 → GND | Nút 1 (`BTN1`) | **Không bao giờ đặt output** |
+| PB1 / T1 | 2 | Nút PB2 → GND | Nút 2 (`BTN2`) | **Không bao giờ đặt output** |
+| PB2 / INT2 | 3 | Nút PB3 → GND | Nút 3 (`BTN3`), ngắt ngoài INT2 | **Không bao giờ đặt output** |
+| PB3 / OC0 | 4 | Nút PB4 → GND | Nút 4 (`BTN4`) | **Không bao giờ đặt output**, vì vậy không dùng được PWM OC0 |
+| PB4 / SS | 5 | – | Keypad cột C4 | Tự do, đã có R3 10k kéo lên |
 | PB5 / MOSI | 6 | ISP J2-1 | – | Đường nạp, không nối tải mạnh |
 | PB6 / MISO | 7 | ISP J2-9 | – | Đường nạp |
 | PB7 / SCK | 8 | ISP J2-7 | – | Đường nạp |
 
-## Port C – header JP5 (chân 1 = PC0 … chân 8 = PC7)
+## Port C – header J5 (chân 1 = PC0 ở DƯỚI CÙNG … chân 8 = PC7 ở TRÊN CÙNG)
 
-Dùng chung cho LED 7 thanh và LCD. **Không dùng cả hai cùng lúc**: khi dùng LCD thì rút JP2.
+Dùng chung cho LED 7 thanh và LCD. **Không dùng cả hai cùng lúc**: khi dùng LCD (kể cả LCD I2C trên PC0/PC1) thì rút JP2.
 PC2–PC5 bị JTAG chiếm nếu fuse JTAGEN còn bật. Code tắt JTAG bằng phần mềm trong `board_init()`.
 
-| Chân | Chân chip | LED 7 thanh | LCD |
-|---|:-:|:-:|:-:|
-| PC0 | 22 | e | D0 |
-| PC1 | 23 | d | D1 |
-| PC2 / TCK | 24 | c | D2 |
-| PC3 / TMS | 25 | dp | D3 |
-| PC4 / TDO | 26 | b | D4 |
-| PC5 / TDI | 27 | a | D5 |
-| PC6 / TOSC1 | 28 | f | D6 |
-| PC7 / TOSC2 | 29 | g | D7 |
+| Chân | Chân chip | LED 7 thanh | LCD I2C (`LCD_USE_I2C=1`) | LCD song song `J7` (`LCD_USE_I2C=0`) |
+|---|:-:|:-:|---|---|
+| PC0 / SCL | 22 | e | **SCL** (`J5` chân 1 – dưới cùng) | D0 |
+| PC1 / SDA | 23 | d | **SDA** (`J5` chân 2 – thứ 2 từ dưới) | D1 |
+| PC2 / TCK | 24 | c | – | D2 |
+| PC3 / TMS | 25 | dp | – | D3 |
+| PC4 / TDO | 26 | b | – | D4 |
+| PC5 / TDI | 27 | a | – | D5 |
+| PC6 / TOSC1 | 28 | f | – | D6 |
+| PC7 / TOSC2 | 29 | g | – | D7 |
 
 ## Port D – header JP6 (chân 1 = PD0 … chân 8 = PD7)
 
@@ -108,8 +108,8 @@ Vì sao PD5 luôn bằng 0: nếu RW = 1 và E = 1 thì LCD xuất dữ liệu r
 | Ngoại vi | Chân | Dùng được? |
 |---|---|---|
 | INT0 / INT1 | PD2 / PD3 | Có, nhưng trên bo chỉ nối LED, không có nút |
-| INT2 | PB2 | Có, trùng nút B2 (dùng ở bài 04) |
-| OC0 (PWM Timer0) | PB3 | **Không**: trùng nút B3 |
+| INT2 | PB2 | Có, trùng nút PB3 (dùng ở bài 04) |
+| OC0 (PWM Timer0) | PB3 | **Không**: trùng nút PB4 |
 | OC1A | PD5 | **Không**: là RW của LCD |
 | OC1B | PD4 | Có (bài 06, 11) |
 | OC2 | PD7 | Chỉ khi không dùng LCD |

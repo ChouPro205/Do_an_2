@@ -9,18 +9,38 @@ Cột *Dự kiến* lấy từ bản kế hoạch đã đăng ký. Cột *Thực
 | 1 | 16/09 – 22/09 | Khảo sát datasheet, chốt yêu cầu, sơ đồ khối, phân bổ chân I/O | | |
 | 2 | 23/09 – 29/09 | Chốt BOM, chọn linh kiện, đặt mua / đăng ký mượn | | |
 | 3 | 30/09 – 06/10 | Schematic các khối, ERC | | |
-| 4 | 07/10 – 13/10 | PCB, DRC, Gerber | PCB do GVHD cung cấp | |
+| 4 | 07/10 – 13/10 | PCB, DRC, Gerber | Bo mạch vật lý làm theo thiết kế mẫu GVHD; sau đó vẽ lại hoàn chỉnh toàn bộ schematic & PCB 2 lớp trên KiCad 10 khớp bo thật (22/12) | [hardware/](../../hardware/) |
 | 5 | 14/10 – 20/10 | Hàn linh kiện; kiểm tra chập, nguồn 5 V, clock, reset | | |
 | 6 | 21/10 – 27/10 | GPIO, ngắt ngoài, Timer/PWM, ADC | | |
 | 7 | 28/10 – 03/11 | UART, LCD 1602, keypad 4x4 | | |
 | 8 | 04/11 – 10/11 | Tích hợp menu kiểm tra KIT; sửa lỗi | | |
 | 9 | 11/11 – 17/11 | Đo kiểm theo tiêu chí nghiệm thu | | |
 | 10 | 18/11 – 24/11 | Hoàn thiện KIT, mã nguồn, hướng dẫn, báo cáo | | |
-| – | 25/11 – nay | (ngoài kế hoạch) | Nạp thành công lần đầu (03/12); dựng repo, thư viện driver và các bài mẫu (18/12) | |
+| – | 25/11 – nay | (ngoài kế hoạch) | Nạp thành công lần đầu (03/12); dựng repo & 12 bài mẫu (18/12); hoàn thiện KiCad 10 (0 ERC/DRC), chạy thực tế LCD 1602 I2C, xác minh nút `PB0–PB3` và đo cảm biến DHT22 (22/12) | `9e28cf7`, [hardware/](../../hardware/), `08_lcd`, `13_dht_lcd` |
 
 ## Nhật ký chi tiết
 
 Mỗi lần làm việc với KIT thì thêm một mục ở **đầu** danh sách: ngày, làm gì, kết quả, vấn đề gặp phải. Ảnh và video để trong `docs/images/` hoặc gắn link.
+
+### 22/12/2026 – Hoàn thiện KiCad 10, chạy thực tế LCD 1602 I2C và cảm biến DHT22
+
+- **Thiết kế phần cứng KiCad 10 (`hardware/`):**
+  - Vẽ hoàn chỉnh sơ đồ nguyên lý (`kit_atmega16.kicad_sch`) và PCB 2 lớp `100 × 84 mm` phủ đồng GND mặt dưới (`kit_atmega16.kicad_pcb`) bám sát sơ đồ tham khảo `SET HUST` và bố trí linh kiện trên bo mạch thật.
+  - Kiểm tra **ERC: 0 lỗi, 0 cảnh báo**; **DRC (`--refill-zones --schematic-parity`): 0 vi phạm, 0 net hở, 0 sai lệch schematic**.
+  - Xuất đầy đủ gói chế tạo và trình bày: PDF nguyên lý, PDF mạch in 2D, 22 file Gerber/khoan (`kit_atmega16_gerbers.zip`), BOM CSV, mô hình 3D STEP và ảnh render 2D/3D (commit `9e28cf7`).
+- **Kiểm thử thực tế LCD 1602 I2C (PCF8574):**
+  - Nâng cấp `firmware/common/lcd.h/.c` sang chế độ mặc định hardware TWI I2C (`LCD_USE_I2C=1`, `PC0=SCL`, `PC1=SDA`, tự dò địa chỉ `0x27`/`0x3F`, giữ nguyên nhánh 8-bit song song khi build `-DLCD_USE_I2C=0`).
+  - Lắp LCD I2C (`GND`→`J8-6`, `VCC`→`J8-4`, `SDA`→`J5-2`, `SCL`→`J5-1`, rút `JP2`), viết chương trình chẩn đoán `firmware/tests/test_lcd_i2c`, khắc phục lỗi tương phản và timing `t_AS` (xem [lỗi 04](loi-va-khac-phuc.md)), nạp chạy thành công `test_lcd_i2c` và `08_lcd`.
+- **Xác minh chân nút nhấn trên bo thật & đồng bộ firmware:**
+  - Phát hiện thực tế khi bấm `08_lcd`: 4 nút `PB1–PB4` trên bo nối vào **`PB0–PB3`** (không phải `PB1–PB4`; xem [lỗi 05](loi-va-khac-phuc.md)).
+  - Đồng bộ lại `board.h`, `buttons.h`, `keypad.h/.c` (chuyển cột C4 sang chân trống `PB4`), `04_ext_int`, `test_kit` và tài liệu phần cứng (`pinout.md`, `lap-ngoai-vi.md`).
+- **Lắp và kiểm thử cảm biến nhiệt độ – độ ẩm DHT22:**
+  - Nối module DHT22 3 chân (`OUT`→`J5-8/PC7`, `+`/`-`→`5V/GND`), viết driver `firmware/common/dht.h/.c` và bài `firmware/labs/13_dht_lcd` hiển thị nhiệt độ, độ ẩm lên LCD I2C + gửi log UART.
+  - Khắc phục lỗi `Sai checksum!` không ổn định ở `F_CPU = 1 MHz` bằng vòng đọc 40 bit nội tuyến + `Timer2` (`TCNT2` 8 bit, 1 µs/tick; xem [lỗi 06](loi-va-khac-phuc.md)). Nạp an toàn (`LFUSE=0xE1`, `HFUSE=0x99`) và xác nhận hiển thị ổn định trên KIT.
+- **Đồng bộ hồ sơ dự án:**
+  - Build sạch **16/16** chương trình (`tools/build.ps1 -All`, 0 lỗi, 0 cảnh báo).
+  - Cập nhật `README.md` và `docs/hardware/README.md`: thay toàn bộ ảnh báo cáo mẫu bằng ảnh bo thật và bản vẽ KiCad 10 của dự án, xóa 3 ảnh mẫu cũ và mục Bắt đầu nhanh.
+- **Việc tiếp theo:** nạp kiểm thử các bài còn lại (`09_adc_lcd`, `01–07`, `10–12`), tích hợp màn hình DHT22 vào `12_demo_menu`, hoàn thiện bảng đo kiểm TC2–TC6 và viết báo cáo đồ án.
 
 ### 18/12/2026 – Dựng repo, viết thư viện và bài mẫu
 

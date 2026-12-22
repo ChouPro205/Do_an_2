@@ -14,7 +14,7 @@ void board_init(void)
     DDRA  = 0x00;
     PORTA = 0x00;
 
-    /* Port B: tat ca input. PB1..PB4 la nut, PB5..PB7 la duong ISP */
+    /* Port B: tat ca input. PB0..PB3 la nut PB1..PB4, PB4 tu do (keypad C4), PB5..PB7 la ISP */
     DDRB  = 0x00;
     PORTB = 0x00;
 

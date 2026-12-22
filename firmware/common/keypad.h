@@ -2,11 +2,11 @@
  * keypad.h - ban phim ma tran 4x4 gan ngoai qua header
  *
  * Port A co PA0 noi cung voi bien tro nen chi con PA1..PA7 (7 chan).
- * Cot thu 4 dung PB0 (JP4 chan 1, da co keo len R3 10k).
+ * Cot thu 4 dung PB4 (J4 chan 5, tu do va da co keo len R3 10k).
  *
- *   Hang R1..R4 : PA4..PA7  (JP3 chan 5..8)
- *   Cot  C1..C3 : PA1..PA3  (JP3 chan 2..4)
- *   Cot  C4     : PB0       (JP4 chan 1)
+ *   Hang R1..R4 : PA4..PA7  (J3 chan 5..8)
+ *   Cot  C1..C3 : PA1..PA3  (J3 chan 2..4)
+ *   Cot  C4     : PB4       (J4 chan 5)
  *
  * Quet: moi lan chi keo 1 hang xuong 0, cac hang con lai de input (tro khang cao)
  * nen bam nhieu phim cung luc cung khong chap chan. Cot la input co keo len.

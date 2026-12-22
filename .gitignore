@@ -20,3 +20,7 @@ desktop.ini
 
 # File tam cua Word/Excel khi dang mo
 ~$*
+
+# KiCad local session / backup files
+*.kicad_prl
+*-backups/

@@ -2,7 +2,7 @@
  * Bai 10 - Ban phim ma tran 4x4, hien thi LCD, ghi log UART
  *
  * Noi day (xem docs/hardware/lap-ngoai-vi.md):
- *   R1..R4 -> PA4..PA7 (JP3 chan 5..8), C1..C3 -> PA1..PA3 (JP3 chan 2..4), C4 -> PB0 (JP4 chan 1)
+ *   R1..R4 -> PA4..PA7 (J3 chan 5..8), C1..C3 -> PA1..PA3 (J3 chan 2..4), C4 -> PB4 (J4 chan 5)
  *
  * Dung cho tieu chi TC5: nhan moi phim 20 lan.
  *   Dong 1: "Phim:5  lan:07  "  (so lan da nhan phim do)

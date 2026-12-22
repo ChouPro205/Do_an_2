@@ -14,7 +14,7 @@
  *                     7 thanh hien 0..9, LED PD2..PD7 sang dang thanh muc.
  *
  * An toan phan cung:
- *  - PB1..PB4 luon la INPUT (nut noi thang GND).
+ *  - PB0..PB3 (nut PB1..PB4) luon la INPUT (nut noi thang GND).
  *  - PA0 luon la INPUT (con chay bien tro noi thang).
  *  - PD0 (RX) khong dat output.
  *  - Khong dung LCD (Port C dung cho LED 7 thanh, can cam jumper JP2).
@@ -111,7 +111,7 @@ int main(void)
     MCUCSR = m;
 
     DDRA  = 0x00;                 /* PA0 = ADC input */
-    DDRB  = 0x00;                 /* PB1..PB4 nut nhan: INPUT, R3 da keo len */
+    DDRB  = 0x00;                 /* PB0..PB3 (nut PB1..PB4): INPUT, R3 da keo len */
     PORTB = 0x00;
     DDRC  = 0xFF;                 /* LED 7 thanh */
     PORTC = 0xFF;                 /* tat */
@@ -129,18 +129,18 @@ int main(void)
     uint8_t tick  = 0;
 
     for (;;) {
-        uint8_t keys = (uint8_t)~PINB & 0x1E;   /* nhan = 0 */
+        uint8_t keys = (uint8_t)~PINB & 0x0F;   /* nhan = 0 (nut PB1..PB4 = PB0..PB3) */
 
-        if (keys & (1 << PB1)) {
+        if (keys & (1 << PB0)) {
             seg_show(1, 0);
             leds_show(0xFC);
-        } else if (keys & (1 << PB2)) {
+        } else if (keys & (1 << PB1)) {
             seg_show(2, 0);
             leds_show(0xA8);
-        } else if (keys & (1 << PB3)) {
+        } else if (keys & (1 << PB2)) {
             seg_show(3, 0);
             leds_show(0x54);
-        } else if (keys & (1 << PB4)) {
+        } else if (keys & (1 << PB3)) {
             uint16_t v = adc_read();                       /* 0..1023 */
             seg_show((uint8_t)((v * 10UL) / 1024), 1);     /* 0..9, cham sang = che do ADC */
             uint8_t lvl = (uint8_t)((v * 7UL) / 1024);     /* 0..6 LED */

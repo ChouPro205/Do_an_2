@@ -17,10 +17,10 @@ static char stable;
 
 void keypad_init(void)
 {
-    /* Chi dong vao PA1..PA7 va PB0. PA0 (bien tro) giu nguyen input, khong pull-up. */
+    /* Chi dong vao PA1..PA7 va PB4. PA0 (bien tro) giu nguyen input, khong pull-up. */
     DDRA  &= (uint8_t)~(ROW_MASK | COLA_MASK);
     PORTA |= ROW_MASK | COLA_MASK;          /* keo len noi */
-    DDRB  &= (uint8_t)~(1 << PB0);          /* PB0 da co R3 keo len */
+    DDRB  &= (uint8_t)~(1 << PB4);          /* PB4 da co R3 keo len */
 }
 
 static uint8_t read_cols(void)
@@ -30,7 +30,7 @@ static uint8_t read_cols(void)
     if (!(a & (1 << PA1))) c |= 0x01;
     if (!(a & (1 << PA2))) c |= 0x02;
     if (!(a & (1 << PA3))) c |= 0x04;
-    if (!(PINB & (1 << PB0))) c |= 0x08;
+    if (!(PINB & (1 << PB4))) c |= 0x08;
     return c;
 }
 
