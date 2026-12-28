@@ -2,11 +2,11 @@
 
 Chip vẫn nạp được bình thường, nhưng code viết sai có thể làm hỏng chân I/O vĩnh viễn. Sau đây là các trường hợp cụ thể trên KIT này và cách thư viện `firmware/common` tránh chúng.
 
-## 1. Nút nhấn PB1–PB4 nối thẳng GND
+## 1. Nút nhấn PB1–PB4 (chân PB0–PB3) nối thẳng GND
 
-Nút nối thẳng từ chân xuống GND, không có điện trở nối tiếp. Nếu đặt chân làm output mức 1 rồi nhấn nút thì chân bị chập thẳng xuống GND, dòng vượt xa mức tối đa 40 mA.
+Bốn nút in nhãn PB1–PB4 trên bo nối vào chân **PB0–PB3** của chip. Nút nối thẳng từ chân xuống GND, không có điện trở nối tiếp. Nếu đặt chân làm output mức 1 rồi nhấn nút thì chân bị chập thẳng xuống GND, dòng vượt xa mức tối đa 40 mA.
 
-→ **PB1–PB4 luôn là input.** `board_init()` đặt `DDRB = 0x00`. Không cần bật pull-up nội vì đã có R3 10k kéo lên.
+→ **Chân PB0–PB3 luôn là input.** `board_init()` đặt `DDRB = 0x00`. Không cần bật pull-up nội vì đã có R3 10k kéo lên.
 
 ## 2. Biến trở nối thẳng PA0
 

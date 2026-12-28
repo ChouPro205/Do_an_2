@@ -1,6 +1,6 @@
 # Phần cứng KiCad – KIT phát triển ATmega16 (SET-HUST / DA26111)
 
-Thư mục này chứa toàn bộ thiết kế phần cứng hoàn chỉnh trên **KiCad 10.0** cho đề tài **DA26111 – Thiết kế phát triển KIT ATmega16** (Lê Hải Châu – 20233283), được dựng đối chiếu chặt chẽ từ tài liệu thiết kế chuẩn *KIT phát triển AVR (SET-HUST)* trong `Báo cáo mẫu/` và bố trí PCB giống sát với bo mạch thực tế (`docs/images/kit-mat-tren.jpg`).
+Thư mục này chứa toàn bộ thiết kế phần cứng hoàn chỉnh trên **KiCad 10.0** cho đề tài **DA26111 – Thiết kế phát triển KIT ATmega16** (Lê Hải Châu – 20233283), được dựng đối chiếu chặt chẽ từ tài liệu thiết kế chuẩn *KIT phát triển AVR (SET-HUST)* do GVHD cung cấp và bố trí PCB giống sát với bo mạch thực tế (`docs/images/kit-mat-tren.jpg`).
 
 ## Cấu trúc thư mục
 
@@ -27,9 +27,6 @@ Thư mục này chứa toàn bộ thiết kế phần cứng hoàn chỉnh trên
   - **ERC:** `0` error, `0` warning (`erc_clean = true`).
   - **DRC (`--refill-zones --schematic-parity`):** `0` violation, `0` unconnected, `0` schematic parity mismatch (`drc_clean = true`).
 
-## Lưu ý quan trọng khi đối chiếu nút nhấn PB1–PB4 với firmware
+## Lưu ý về nút nhấn PB1–PB4
 
-Trong quá trình đối chiếu kỹ các tài liệu trong `Báo cáo mẫu/` và bo thực tế `SET-HUST`:
-- Theo **tài liệu gốc `DOAN2 Tài liệu tham khảo thiết kế mạch Kit phát triển AVR 2024-2025.pdf`** (chính là bản mạch in `SET HUST` mà bo thật của bạn sử dụng, với đúng mã linh kiện `J1..J8`, `D3..D10`, `PB1..PB5`, `H1..H4`) và báo cáo mẫu Tạ Đức Anh (mục 3.3), 4 nút nhấn `PB1, PB2, PB3, PB4` (Push Button 1–4) nối vào các chân **`PB0, PB1, PB2, PB3`** của ATmega16A. Thiết kế KiCad này bám sát sơ đồ và mạch thật đó.
-- Trong khi đó, bản vẽ lại trong `BaoCaoDoAn2 - Copy.docx` (và `docs/hardware/pinout.md` / `firmware/common/board.h` hiện tại) lại ánh xạ `B1..B4` vào `PB1..PB4` và dùng `PB0` cho cột C4 của bàn phím ma trận.
-- **Khuyến nghị:** Dùng đồng hồ vạn năng đo thông mạch giữa nút `PB1` trên bo thật với chân 1 (`PB0`) và chân 2 (`PB1`) của đế IC `ATmega16A` để xác nhận. Nếu bo thật nối `PB0–PB3` đúng như bản `SET HUST`, cần cập nhật lại `BTN1..BTN4` sang `PB0..PB3` trong `firmware/common/board.h` và chuyển cột C4 bàn phím sang `PB4` (`J4` chân 5).
+Bốn nút in nhãn `PB1–PB4` trên bo nối vào chân **`PB0–PB3`** của ATmega16A, chân `PB4` để trống và dùng cho cột C4 của bàn phím 4×4. Đã bấm thử trên bo thật ngày 22/12/2026 và firmware (`firmware/common/board.h`) đã sửa theo. Chi tiết: [lỗi 05](../docs/nhat-ky/loi-va-khac-phuc.md).

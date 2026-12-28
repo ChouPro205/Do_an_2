@@ -19,7 +19,7 @@ Repo này lưu toàn bộ hồ sơ đồ án: thiết kế phần cứng KiCad, 
 **Tình trạng (22/12/2026):**
 - Hoàn thiện thiết kế phần cứng KiCad 10 trong [hardware/](hardware/) (**0 lỗi ERC, 0 lỗi DRC, 0 sai lệch schematic**, sẵn sàng Gerber/BOM/STEP 3D).
 - KIT thực tế đã hàn xong, nạp ISP ổn định (`1E 94 03`, fuse mặc định `0xE1 / 0x99`).
-- Đã kiểm thử thực tế thành công **LCD 1602 I2C** (`08_lcd`), **cảm biến nhiệt độ – độ ẩm DHT22** (`13_dht_lcd`), xác minh nút nhấn `PB1–PB4` (`PB0–PB3`) và đồng bộ toàn bộ thư viện/bài mẫu (build sạch 16/16 chương trình). Tiến độ chi tiết xem ở [nhật ký](docs/nhat-ky/README.md).
+- Đã kiểm thử thực tế thành công **LCD 1602 I2C** (`08_lcd`), **cảm biến nhiệt độ – độ ẩm DHT22** (`13_dht_lcd`), xác minh nút nhấn `PB1–PB4` (`PB0–PB3`) và đồng bộ toàn bộ thư viện/bài mẫu (build sạch 17/17 chương trình). Tiến độ chi tiết xem ở [nhật ký](docs/nhat-ky/README.md).
 
 ### Mục tiêu (theo kế hoạch đã đăng ký)
 

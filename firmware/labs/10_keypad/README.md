@@ -2,7 +2,7 @@
 
 **Mục tiêu:** Quét ma trận phím, chống dội, đếm số lần nhấn để nghiệm thu.
 
-**Phần cứng:** Keypad: R1–R4 → PA4–PA7, C1–C3 → PA1–PA3, C4 → PB0. LCD (rút JP2).
+**Phần cứng:** Keypad: R1–R4 → PA4–PA7, C1–C3 → PA1–PA3, C4 → PB4. LCD (rút JP2).
 
 ## Hoạt động
 

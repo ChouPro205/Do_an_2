@@ -17,16 +17,16 @@ Viết bằng C (avr-gcc, avr-libc) cho ATmega16. Mặc định `F_CPU = 1 MHz` 
 | `board.h/.c` | Mô tả chân KIT, `board_init()` tắt JTAG và đặt hướng chân an toàn, `led_write()` |
 | `buttons` | Đọc B1–B4, chống dội, phát hiện cạnh nhấn |
 | `seg7` | LED 7 thanh anode chung |
-| `lcd` | LCD 16x2 HD44780 8 bit, ký tự CGRAM |
+| `lcd` | LCD 16x2 HD44780 qua I2C PCF8574 (mặc định) hoặc song song 8 bit, ký tự CGRAM |
 | `uart` | USART 9600 8N1, nhận bằng ngắt + bộ đệm vòng, đếm lỗi |
 | `adc` | ADC 10 bit, tham chiếu AVCC, đổi ra mV |
 | `tick` | Timer0 CTC 1 ms, `millis()` |
-| `keypad` | Quét bàn phím 4x4 (PA1–PA7, PB0) |
+| `keypad` | Quét bàn phím 4x4 (PA1–PA7, PB4) |
 | `buzzer` | Còi ở PD4, tạo tần số bằng Timer1 |
 | `pwm` | Fast PWM 8 bit trên OC1B (PD4) |
 | `fmt` | Đổi số ra chuỗi (thay `printf`) |
 
-Mọi bài đều gọi `board_init()` đầu tiên. Các quy tắc an toàn (không đặt output cho PB1–PB4 và PA0, luôn giữ PD5 = 0…) được giải thích trong [docs/kien-thuc/03-luu-y-phan-cung-khi-viet-code.md](../docs/kien-thuc/03-luu-y-phan-cung-khi-viet-code.md).
+Mọi bài đều gọi `board_init()` đầu tiên. Các quy tắc an toàn (không đặt output cho PB0–PB3 và PA0, luôn giữ PD5 = 0…) được giải thích trong [docs/kien-thuc/03-luu-y-phan-cung-khi-viet-code.md](../docs/kien-thuc/03-luu-y-phan-cung-khi-viet-code.md).
 
 ## Build
 

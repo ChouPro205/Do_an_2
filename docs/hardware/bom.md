@@ -37,7 +37,8 @@ Giá trị lấy theo sơ đồ nguyên lý tham khảo. Cột *Kiểm tra* đá
 
 | Linh kiện | Thông số | SL | Ghi chú |
 |---|---|:-:|---|
-| LCD 1602 | HD44780, 5 V, giao tiếp song song | 1 | Cắm vào J7 |
+| LCD 1602 + module I2C | HD44780, 5 V, module PCF8574 | 1 | SCL/SDA nối J5, nguồn lấy từ J8, xem [lap-ngoai-vi.md](lap-ngoai-vi.md) |
+| Cảm biến DHT22 | Module 3 chân, 5 V | 1 | OUT nối PC7 (J5 chân 8) |
 | Bàn phím ma trận 4x4 | 16 phím, đầu nối 8 chân | 1 | Nối JP3 + JP4, xem [lap-ngoai-vi.md](lap-ngoai-vi.md) |
 | Còi (buzzer) | 5 V, loại thụ động hoặc tích cực | 1 | |
 | Transistor NPN | 2N3904 / C1815 / S8050 | 1 | Lái còi |
@@ -50,3 +51,4 @@ Giá trị lấy theo sơ đồ nguyên lý tham khảo. Cột *Kiểm tra* đá
 
 - Kế hoạch ghi điện trở hạn dòng LED là 330 Ω. Bo thực tế dùng 1 kΩ (dòng LED khoảng 3 mA, vẫn đủ sáng và an toàn hơn cho chân I/O).
 - Còi và bàn phím không có chỗ trên PCB, nên phải gắn ngoài qua header.
+- LCD dùng module I2C thay cho giao tiếp song song; thêm cảm biến DHT22 cho bài mở rộng.

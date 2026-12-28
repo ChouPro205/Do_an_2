@@ -6,21 +6,27 @@ Cột *Dự kiến* lấy từ bản kế hoạch đã đăng ký. Cột *Thực
 
 | Tuần | Thời gian | Dự kiến | Thực tế | Minh chứng |
 |---|---|---|---|---|
-| 1 | 16/09 – 22/09 | Khảo sát datasheet, chốt yêu cầu, sơ đồ khối, phân bổ chân I/O | | |
-| 2 | 23/09 – 29/09 | Chốt BOM, chọn linh kiện, đặt mua / đăng ký mượn | | |
-| 3 | 30/09 – 06/10 | Schematic các khối, ERC | | |
+| 1 | 16/09 – 22/09 | Khảo sát datasheet, chốt yêu cầu, sơ đồ khối, phân bổ chân I/O | Khảo sát tài liệu ATmega16, lập sơ đồ khối và quy hoạch chân I/O | [bảng chân](../hardware/pinout.md) |
+| 2 | 23/09 – 29/09 | Chốt BOM, chọn linh kiện, đặt mua / đăng ký mượn | Chốt danh mục 12 mục vật tư; mua linh kiện, mượn USBasp theo danh mục. BOM chi tiết đưa lên repo 18/12 | [BOM](../hardware/bom.md) |
+| 3 | 30/09 – 06/10 | Schematic các khối, ERC | Nghiên cứu sơ đồ nguyên lý mẫu của GVHD; bản vẽ lại trên KiCad 10, ERC 0 lỗi, xong 22/12 | [ERC](../../hardware/reports/erc_report.json) |
 | 4 | 07/10 – 13/10 | PCB, DRC, Gerber | Bo mạch vật lý làm theo thiết kế mẫu GVHD; sau đó vẽ lại hoàn chỉnh toàn bộ schematic & PCB 2 lớp trên KiCad 10 khớp bo thật (22/12) | [hardware/](../../hardware/) |
-| 5 | 14/10 – 20/10 | Hàn linh kiện; kiểm tra chập, nguồn 5 V, clock, reset | | |
-| 6 | 21/10 – 27/10 | GPIO, ngắt ngoài, Timer/PWM, ADC | | |
-| 7 | 28/10 – 03/11 | UART, LCD 1602, keypad 4x4 | | |
-| 8 | 04/11 – 10/11 | Tích hợp menu kiểm tra KIT; sửa lỗi | | |
-| 9 | 11/11 – 17/11 | Đo kiểm theo tiêu chí nghiệm thu | | |
-| 10 | 18/11 – 24/11 | Hoàn thiện KIT, mã nguồn, hướng dẫn, báo cáo | | |
+| 5 | 14/10 – 20/10 | Hàn linh kiện; kiểm tra chập, nguồn 5 V, clock, reset | Hàn xong bo mạch; nạp `test_kit` lần đầu 03/12. Chưa có bảng số liệu đo | [ảnh bo](../images/kit-mat-tren.jpg) |
+| 6 | 21/10 – 27/10 | GPIO, ngắt ngoài, Timer/PWM, ADC | Driver và bài 01–06, 09 đưa lên repo 18/12; chưa ghi kết quả chạy trên KIT | `0e08429`, `b756d56`, `beffbe8` |
+| 7 | 28/10 – 03/11 | UART, LCD 1602, keypad 4x4 | UART, LCD, keypad đưa lên repo 18/12; LCD I2C chạy trên KIT 22/12; chưa thử UART, keypad | `beffbe8`, `4b7cd26` |
+| 8 | 04/11 – 10/11 | Tích hợp menu kiểm tra KIT; sửa lỗi | Demo menu 8 mục đưa lên repo 18/12, chưa nạp lên KIT; ghi lại 6 lỗi và cách xử lý | [lỗi](loi-va-khac-phuc.md) |
+| 9 | 11/11 – 17/11 | Đo kiểm theo tiêu chí nghiệm thu | Có biên bản và công cụ đo; TC1 đạt, TC3 đạt một phần; TC2, TC4, TC5 chưa đo | [đo kiểm](../do-kiem/README.md) |
+| 10 | 18/11 – 24/11 | Hoàn thiện KIT, mã nguồn, hướng dẫn, báo cáo | Xong mã nguồn và hướng dẫn sử dụng; chưa có báo cáo cuối kỳ và slide | [hướng dẫn](../huong-dan-su-dung.md) |
 | – | 25/11 – nay | (ngoài kế hoạch) | Nạp thành công lần đầu (03/12); dựng repo & 12 bài mẫu (18/12); hoàn thiện KiCad 10 (0 ERC/DRC), chạy thực tế LCD 1602 I2C, xác minh nút `PB0–PB3` và đo cảm biến DHT22 (22/12) | `9e28cf7`, [hardware/](../../hardware/), `08_lcd`, `13_dht_lcd` |
 
 ## Nhật ký chi tiết
 
 Mỗi lần làm việc với KIT thì thêm một mục ở **đầu** danh sách: ngày, làm gì, kết quả, vấn đề gặp phải. Ảnh và video để trong `docs/images/` hoặc gắn link.
+
+### 28/12/2026 – Rà soát tài liệu
+
+- Sửa các chỗ còn ghi theo bản cũ: chân nút nhấn (PB0–PB3), cột C4 của keypad (PB4), cách nối LCD I2C, biên bản TC1 và bảng tiến độ theo tuần.
+- Build lại toàn bộ: 17/17 chương trình không lỗi.
+- **Việc tiếp theo:** chạy thử các bài còn lại trên KIT, đo TC2–TC5, viết báo cáo cuối kỳ.
 
 ### 22/12/2026 – Hoàn thiện KiCad 10, chạy thực tế LCD 1602 I2C và cảm biến DHT22
 

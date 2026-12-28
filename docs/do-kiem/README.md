@@ -10,11 +10,13 @@ Các tiêu chí TC1–TC6 lấy từ bản kế hoạch đã đăng ký. Ô kế
 
 > Kế hoạch: *Sơ đồ nguyên lý vượt ERC và PCB vượt DRC; file thiết kế, Gerber và BOM được lưu đầy đủ.*
 
-PCB và sơ đồ nguyên lý tham khảo do GVHD cung cấp, sinh viên không tự thiết kế lại. Phần có thể nộp: ảnh sơ đồ nguyên lý và PCB của GVHD, [bảng chân](../hardware/pinout.md) và [BOM](../hardware/bom.md) đã đối chiếu với bo thật.
+Bo mạch đang dùng làm theo thiết kế mẫu của GVHD. Sơ đồ nguyên lý và PCB 2 lớp đã được vẽ lại hoàn chỉnh trên KiCad 10, bám theo bo thật (22/12/2026). Hồ sơ gồm [thiết kế KiCad](../../hardware/README.md), [bảng chân](../hardware/pinout.md) và [BOM](../hardware/bom.md).
 
 | Hạng mục | Kết quả |
 |---|---|
-| Sơ đồ nguyên lý và PCB tham khảo | ☑ [docs/hardware](../hardware/README.md) |
+| Sơ đồ nguyên lý, ERC 0 lỗi, 0 cảnh báo (22/12/2026) | ☑ [erc_report.json](../../hardware/reports/erc_report.json) |
+| PCB 2 lớp, DRC 0 lỗi, 0 dây chưa nối (22/12/2026) | ☑ [drc_report.json](../../hardware/reports/drc_report.json) |
+| File thiết kế, Gerber và BOM lưu đầy đủ | ☑ [hardware/](../../hardware/) |
 | BOM đối chiếu với bo thật | ☐ |
 | Bảng phân bổ chân | ☐ |
 
@@ -47,11 +49,12 @@ Dòng tiêu thụ (tùy chọn, đo nối tiếp ở đầu vào adapter): …�
 | 05_timer | | ☐ | |
 | 06_pwm | | ☐ | |
 | 07_uart | | ☐ | |
-| 08_lcd | | ☐ | |
+| 08_lcd | 22/12/2026 | ☑ | [nhật ký 22/12](../nhat-ky/README.md) |
 | 09_adc_lcd | | ☐ | |
 | 10_keypad | | ☐ | |
 | 11_buzzer | | ☐ | |
 | 12_demo_menu | | ☐ | |
+| 13_dht_lcd (mở rộng) | 22/12/2026 | ☑ | [nhật ký 22/12](../nhat-ky/README.md) |
 
 ## TC4 – UART 9600 bps chạy liên tục 10 phút
 

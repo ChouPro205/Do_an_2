@@ -77,9 +77,11 @@ Bản chép lại từ bản kế hoạch đã nộp (lập ngày 14/09/2026), k
 
 | Hạng mục | Kế hoạch | Thực tế | Lý do |
 |---|---|---|---|
-| Schematic / PCB (tuần 3–4) | Tự vẽ bằng KiCad/Altium, ERC/DRC, Gerber | Dùng PCB và schematic tham khảo do GVHD cung cấp | Đề tài truyền thống, bo được phát sẵn |
-| Tiến độ | Kết thúc 24/11 | Nạp thành công lần đầu 03/12; phần firmware làm tiếp sau đó | *(bổ sung lý do chậm)* |
-| Keypad 4x4 | Gắn vào KIT | Nối ngoài qua JP3 (PA1–PA7) + JP4 (PB0) | PCB không có chỗ cho keypad; PA0 đã dùng cho biến trở |
+| Schematic / PCB (tuần 3–4) | Tự vẽ bằng KiCad/Altium, ERC/DRC, Gerber | Bo mạch làm theo schematic và PCB mẫu của GVHD; vẽ lại hoàn chỉnh trên KiCad 10, ERC/DRC 0 lỗi, xuất Gerber (22/12) | Đề tài truyền thống, có sẵn thiết kế mẫu nên lắp mạch trước, vẽ lại sau |
+| Tiến độ | Kết thúc 24/11 | Bo mạch hàn xong theo kế hoạch; nạp lần đầu 03/12, firmware đưa lên repo 18/12, bản vẽ KiCad xong 22/12 | Firmware và bản vẽ KiCad hoàn thiện sau khi bo đã nạp được |
+| Keypad 4x4 | Gắn vào KIT | Nối ngoài qua JP3 (PA1–PA7) + JP4 (PB4) | PCB không có chỗ cho keypad; PA0 đã dùng cho biến trở |
 | Buzzer | Gắn trên KIT | Gắn ngoài qua transistor, chân PD4 (OC1B) | PCB không có chỗ cho còi; PD4 là chân PWM duy nhất còn tự do |
 | PWM | Timer bất kỳ | Chỉ dùng được OC1B (PD4) | OC0 = PB3 trùng nút, OC1A = PD5 (RW LCD), OC2 = PD7 (E LCD) |
+| LCD 1602 | Giao tiếp song song | Dùng module I2C PCF8574 (PC0 = SCL, PC1 = SDA) | Chỉ tốn 2 chân tín hiệu; driver vẫn giữ chế độ song song |
+| DHT22 | Không có | Thêm bài 13 đo nhiệt độ, độ ẩm (PC7) | Mở rộng ngoài kế hoạch |
 | Clock | Thạch anh 8 MHz | Đang chạy RC nội 1 MHz (fuse mặc định) | Chưa cần đổi fuse; tránh rủi ro khóa chip. Code hỗ trợ cả 8 MHz |

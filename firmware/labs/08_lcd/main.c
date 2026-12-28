@@ -1,7 +1,7 @@
 /*
  * Bai 08 - LCD 16x2 HD44780 giao tiep 8 bit
  *
- * Rut jumper JP2 (tat LED 7 thanh) truoc khi cam LCD vao J7.
+ * Rut jumper JP2 (tat LED 7 thanh) truoc khi noi LCD I2C (PC0 = SCL, PC1 = SDA).
  * LCD khong co den nen (chan A/K khong noi), can du sang de nhin.
  * Neu chi thay o vuong den hoac trang tron: kiem tra do tuong phan (R5).
  *

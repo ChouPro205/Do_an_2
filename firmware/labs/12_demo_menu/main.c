@@ -1,7 +1,7 @@
 /*
  * Bai 12 - Chuong trinh demo tich hop (FR8): menu chon chuc nang tren LCD
  *
- * Phan cung: LCD o J7 (rut JP2), keypad 4x4, coi o PD4, USB-UART o J8 (tuy chon).
+ * Phan cung: LCD I2C o PC0/PC1 (rut JP2), keypad 4x4, coi o PD4, USB-UART o J8 (tuy chon).
  *
  * Dieu khien menu:
  *   B1: len    B2: xuong    B3: chon    B4: thoat ve menu (trong moi chuc nang)

@@ -27,7 +27,7 @@ Không ghi fuse khi chỉ nạp code. Fuse hiện tại: `LFUSE = 0xE1`, `HFUSE 
 
 ## 4. Chương trình demo tích hợp (bài 12)
 
-Chuẩn bị: rút JP2, cắm LCD vào J7, nối keypad và còi (xem [lắp ngoại vi](hardware/lap-ngoai-vi.md)). Module USB-UART là tùy chọn.
+Chuẩn bị: rút JP2, nối LCD I2C (SCL → J5 chân 1, SDA → J5 chân 2, VCC → J8 chân 4, GND → J8 chân 6), nối keypad và còi (xem [lắp ngoại vi](hardware/lap-ngoai-vi.md)). Module USB-UART là tùy chọn.
 
 | Nút | Trong menu | Trong chức năng |
 |---|---|---|
@@ -60,7 +60,8 @@ Chuẩn bị: rút JP2, cắm LCD vào J7, nối keypad và còi (xem [lắp ngo
 | LED nguồn không sáng | Adapter, cực tính jack, D1, LM7805 |
 | avrdude không nhận chip | Nguồn 5 V, chiều cáp ISP, chip cắm đúng chiều, thêm `-B 32` |
 | LED 7 thanh thiếu đoạn a, b, c hoặc dp | JTAG chưa tắt (code phải gọi `board_init()`), hoặc mối hàn R6–R13 |
-| LCD chỉ hiện ô đen | LCD chưa khởi tạo: kiểm tra JP2 đã rút, dây RS/E, JTAG |
+| LCD sáng nền nhưng không hiện chữ | Xoay biến trở tương phản ở mặt sau module I2C (không phải VR1 trên bo) |
+| LCD chỉ hiện ô đen | LCD chưa khởi tạo: kiểm tra JP2 đã rút, dây SCL/SDA. Nạp `tests/test_lcd_i2c` để thử riêng bus I2C |
 | UART ra ký tự rác | Sai baud trên terminal, hoặc `F_CPU` build không khớp fuse |
 | LED8 luôn sáng | Bình thường: PD5 là RW của LCD, luôn giữ mức 0 |
 | Delay chạy nhanh hoặc chậm gấp 8 lần | `F_CPU` build không khớp fuse (1 MHz ↔ 8 MHz) |
