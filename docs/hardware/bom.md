@@ -21,8 +21,8 @@ Giá trị lấy theo sơ đồ nguyên lý tham khảo. Cột *Kiểm tra* đá
 | R2 | Điện trở | 10 kΩ | 1 | ☐ |
 | R3 | Điện trở dãy (SIP 9 chân) | 10 kΩ | 1 | ☐ |
 | R4 | Điện trở dãy (SIP 9 chân) | 1 kΩ (ghi "A102J") | 1 | ☐ |
-| R5 | Điện trở | 1 kΩ | 1 | ☐ |
-| R6–R13 | Điện trở hạn dòng LED 7 thanh | 1 kΩ | 8 | ☐ |
+| R5 | Điện trở (tương phản LCD) | 470 Ω (*) | 1 | ☑ |
+| R6–R13 | Điện trở hạn dòng LED 7 thanh | 470 Ω (*) | 8 | ☑ |
 | R14, R15 | Điện trở nối tiếp UART | 100 Ω | 2 | ☐ |
 | VR1 | Biến trở tinh chỉnh | 10 kΩ | 1 | ☐ |
 | B1–B4, RESET | Nút nhấn 4 chân | 6×6 mm | 5 | ☐ |
@@ -33,13 +33,14 @@ Giá trị lấy theo sơ đồ nguyên lý tham khảo. Cột *Kiểm tra* đá
 | JP1, JP2 | Header đực + jumper | 1×2 | 2 | ☐ |
 | JP3–JP6 | Header đực | 1×8 | 4 | ☐ |
 
+(*) Giá trị trên bo thật, đọc theo vòng màu. Sơ đồ nguyên lý ghi 1 kΩ. Với 470 Ω, dòng qua mỗi đoạn LED 7 thanh khoảng 6,4 mA, vẫn an toàn cho chân vi điều khiển.
+
 ## Ngoại vi gắn ngoài
 
 | Linh kiện | Thông số | SL | Ghi chú |
 |---|---|:-:|---|
-| LCD 1602 + module I2C | HD44780, 5 V, module PCF8574 | 1 | SCL/SDA nối J5, nguồn lấy từ J8, xem [lap-ngoai-vi.md](lap-ngoai-vi.md) |
-| Cảm biến DHT22 | Module 3 chân, 5 V | 1 | OUT nối PC7 (J5 chân 8) |
-| Bàn phím ma trận 4x4 | 16 phím, đầu nối 8 chân | 1 | Nối JP3 + JP4, xem [lap-ngoai-vi.md](lap-ngoai-vi.md) |
+| LCD 16x2 | HD44780, 5 V, song song 8 bit | 1 | Cắm thẳng vào J7, xem [lap-ngoai-vi.md](lap-ngoai-vi.md) |
+| Cảm biến DHT22 | Module 3 chân, 5 V | 1 | OUT nối PA1 (J3 chân 2), nguồn lấy từ J8 |
 | Còi (buzzer) | 5 V, loại thụ động hoặc tích cực | 1 | |
 | Transistor NPN | 2N3904 / C1815 / S8050 | 1 | Lái còi |
 | Điện trở | 1 kΩ | 1 | Nối tiếp chân B transistor |
@@ -50,5 +51,6 @@ Giá trị lấy theo sơ đồ nguyên lý tham khảo. Cột *Kiểm tra* đá
 ## So với kế hoạch ban đầu
 
 - Kế hoạch ghi điện trở hạn dòng LED là 330 Ω. Bo thực tế dùng 1 kΩ (dòng LED khoảng 3 mA, vẫn đủ sáng và an toàn hơn cho chân I/O).
-- Còi và bàn phím không có chỗ trên PCB, nên phải gắn ngoài qua header.
-- LCD dùng module I2C thay cho giao tiếp song song; thêm cảm biến DHT22 cho bài mở rộng.
+- Còi không có chỗ trên PCB, nên phải gắn ngoài qua header. Bàn phím 4x4 không sử dụng.
+- LCD dùng giao tiếp song song như kế hoạch (cắm J7). Trước đó đã thử LCD qua module I2C PCF8574 (22/12), driver vẫn hỗ trợ cả hai.
+- Thêm cảm biến DHT22 cho bài mở rộng.

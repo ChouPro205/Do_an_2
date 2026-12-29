@@ -44,7 +44,7 @@ Bản chép lại từ bản kế hoạch đã nộp (lập ngày 14/09/2026), k
 | FR4 | Timer tạo ngắt định kỳ và PWM điều khiển LED hoặc buzzer | Bài 05, 06, 11 |
 | FR5 | ADC đọc biến trở, hiển thị trên LCD 1602 | Bài 08, 09 |
 | FR6 | UART với máy tính, kiểm tra bằng terminal | Bài 07, `tools/uart_test.py` |
-| FR7 | Quét bàn phím 4x4, hiển thị phím trên LCD | Bài 10 |
+| FR7 | Quét bàn phím 4x4, hiển thị phím trên LCD | Không thực hiện, vì không có bàn phím (xem mục V) |
 | FR8 | Demo tích hợp chọn và kiểm tra các chức năng | Bài 12 |
 
 **Tiêu chí nghiệm thu:** TC1–TC6, xem [biên bản đo kiểm](../do-kiem/README.md).
@@ -79,9 +79,9 @@ Bản chép lại từ bản kế hoạch đã nộp (lập ngày 14/09/2026), k
 |---|---|---|---|
 | Schematic / PCB (tuần 3–4) | Tự vẽ bằng KiCad/Altium, ERC/DRC, Gerber | Bo mạch làm theo schematic và PCB mẫu của GVHD; vẽ lại hoàn chỉnh trên KiCad 10, ERC/DRC 0 lỗi, xuất Gerber (22/12) | Đề tài truyền thống, có sẵn thiết kế mẫu nên lắp mạch trước, vẽ lại sau |
 | Tiến độ | Kết thúc 24/11 | Bo mạch hàn xong theo kế hoạch; nạp lần đầu 03/12, firmware đưa lên repo 18/12, bản vẽ KiCad xong 22/12 | Firmware và bản vẽ KiCad hoàn thiện sau khi bo đã nạp được |
-| Keypad 4x4 | Gắn vào KIT | Nối ngoài qua JP3 (PA1–PA7) + JP4 (PB4) | PCB không có chỗ cho keypad; PA0 đã dùng cho biến trở |
+| Keypad 4x4 | Gắn vào KIT, nhận đúng 16/16 phím | Không thực hiện. Thư viện vẫn có driver `keypad` (PA1–PA7, PB4) nhưng chưa thử trên phần cứng | Không có bàn phím; PCB cũng không có chỗ gắn |
 | Buzzer | Gắn trên KIT | Gắn ngoài qua transistor, chân PD4 (OC1B) | PCB không có chỗ cho còi; PD4 là chân PWM duy nhất còn tự do |
 | PWM | Timer bất kỳ | Chỉ dùng được OC1B (PD4) | OC0 = PB3 trùng nút, OC1A = PD5 (RW LCD), OC2 = PD7 (E LCD) |
-| LCD 1602 | Giao tiếp song song | Dùng module I2C PCF8574 (PC0 = SCL, PC1 = SDA) | Chỉ tốn 2 chân tín hiệu; driver vẫn giữ chế độ song song |
-| DHT22 | Không có | Thêm bài 13 đo nhiệt độ, độ ẩm (PC7) | Mở rộng ngoài kế hoạch |
+| LCD 1602 | Giao tiếp song song | Song song 8 bit, cắm J7 (từ 29/12). Trước đó thử qua module I2C PCF8574 (22/12) | Đúng đầu nối có sẵn trên bo, không cần dây rời; driver hỗ trợ cả hai |
+| DHT22 | Không có | Thêm bài 13 đo nhiệt độ, độ ẩm (PA1) | Mở rộng ngoài kế hoạch |
 | Clock | Thạch anh 8 MHz | Đang chạy RC nội 1 MHz (fuse mặc định) | Chưa cần đổi fuse; tránh rủi ro khóa chip. Code hỗ trợ cả 8 MHz |

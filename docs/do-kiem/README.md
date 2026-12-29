@@ -1,6 +1,6 @@
 # Biên bản đo kiểm và nghiệm thu
 
-Các tiêu chí TC1–TC6 lấy từ bản kế hoạch đã đăng ký. Ô kết quả chỉ điền sau khi đã đo hoặc thử thật trên KIT, kèm ngày và minh chứng (ảnh màn hình đồng hồ đo / oscilloscope, file log trong [logs/](logs/)).
+Các tiêu chí TC1–TC6 lấy từ bản kế hoạch đã đăng ký. Ô kết quả chỉ điền sau khi đã đo hoặc thử thật trên KIT, kèm ngày và minh chứng. Phần chỉ mới mô phỏng trên Proteus thì ghi riêng và nói rõ là mô phỏng (mạch trong [simulation/](../../simulation/README.md)) (ảnh màn hình đồng hồ đo / oscilloscope, file log trong [logs/](logs/)).
 
 **Thiết bị đo:** *(ghi tên đồng hồ vạn năng, oscilloscope đã dùng)*
 
@@ -32,6 +32,16 @@ Bo mạch đang dùng làm theo thiết kế mẫu của GVHD. Sơ đồ nguyên
 | 4 | Đầu vào LM7805 | IN – GND | | – |
 | 5 | Kiểm tra chập VCC – GND khi chưa cấp nguồn | | ☐ không chập | ☐ |
 
+**Mô phỏng khối nguồn** (Proteus, 29/12/2026, tải 100 Ω, [ảnh](../../simulation/anh/khoi-nguon.png)):
+
+| Nguồn vào | Sau D1 (V) | Ra LM7805 (V) | Kết quả |
+|---|---|---|:-:|
+| 9 V | 8,23 | 5,00 | ☑ |
+| 12 V | 11,2 | 5,00 | ☑ |
+| 12 V cắm ngược cực | 0,00 | 0,00 | ☑ D1 chặn được |
+
+Bảng đo trên KIT ở trên vẫn để trống vì chưa có đồng hồ. Khi chạy các bài ngày 29/12/2026, KIT lấy 5 V từ USBasp.
+
 Dòng tiêu thụ (tùy chọn, đo nối tiếp ở đầu vào adapter): ……… mA
 
 ## TC3 – Nạp ISP và các bài chạy trên KIT
@@ -41,20 +51,21 @@ Dòng tiêu thụ (tùy chọn, đo nối tiếp ở đầu vào adapter): …�
 | Bài | Ngày thử | Kết quả | Minh chứng |
 |---|---|:-:|---|
 | Đọc chip ID `1E 94 03` | 03/12/2026 | ☑ | |
-| tests/test_kit | 03/12/2026 | ☑ | |
-| 01_gpio_led | | ☐ | |
-| 02_button | | ☐ | |
-| 03_seg7 | | ☐ | |
-| 04_ext_int | | ☐ | |
-| 05_timer | | ☐ | |
-| 06_pwm | | ☐ | |
-| 07_uart | | ☐ | |
-| 08_lcd | 22/12/2026 | ☑ | [nhật ký 22/12](../nhat-ky/README.md) |
-| 09_adc_lcd | | ☐ | |
-| 10_keypad | | ☐ | |
-| 11_buzzer | | ☐ | |
-| 12_demo_menu | | ☐ | |
-| 13_dht_lcd (mở rộng) | 22/12/2026 | ☑ | [nhật ký 22/12](../nhat-ky/README.md) |
+| tests/test_kit | 03/12/2026, chạy lại 29/12/2026 | ☑ | [ảnh](../images/test-kit-2912.jpg) |
+| 01_gpio_led | 29/12/2026 | ☑ | [ảnh](../images/bai-01-gpio-led.jpg) |
+| 02_button | 29/12/2026 | ☑ | [ảnh](../images/bai-02-button.jpg) |
+| 03_seg7 | 29/12/2026 | ☑ | [ảnh](../images/bai-03-seg7.jpg) |
+| 04_ext_int | 29/12/2026 | ☑ | [ảnh](../images/bai-04-ext-int.jpg) |
+| 05_timer | 29/12/2026 | ☑ |  |
+| 06_pwm | 29/12/2026 | ☑ |  |
+| 07_uart | 29/12/2026 (mô phỏng) | ☐ KIT, ☑ mô phỏng | Không có module USB-UART. [Terminal](../../simulation/anh/bai07-terminal.png) |
+| 08_lcd (LCD qua I2C) | 22/12/2026 | ☑ | [nhật ký 22/12](../nhat-ky/README.md) |
+| 08_lcd (LCD song song ở `J7`) | 29/12/2026 | ☑ | Nội dung đúng cả 4 màn hình; chữ mờ khi nhìn thẳng (đèn nền không nối, tương phản cố định bằng `R5`) |
+| 09_adc_lcd | 29/12/2026 | ☑ | [ảnh](../images/bai-09-adc-lcd.jpg) |
+| 11_buzzer | 29/12/2026 (mô phỏng) | ☐ KIT, ☑ mô phỏng | Không có còi và transistor. [Ảnh](../../simulation/anh/bai11-coi-do-262hz.png): 262 / 294 / 330 Hz |
+| 12_demo_menu | 29/12/2026 | ☑ | [ảnh](../images/bai-12-demo-menu.jpg) |
+| 13_dht_lcd (LCD qua I2C, DHT22 ở `PC7`) | 22/12/2026 | ☑ | [nhật ký 22/12](../nhat-ky/README.md) |
+| 13_dht_lcd (LCD song song ở `J7`, DHT22 ở `PA1`) | 29/12/2026 | ☑ | [ảnh](../images/bai-13-dht-lcd.jpg): 22,7 °C, 52,6 % |
 
 ## TC4 – UART 9600 bps chạy liên tục 10 phút
 
@@ -65,20 +76,17 @@ Cách thử: nạp `07_uart`, chạy `python tools/uart_test.py COMx`. Script g�
 | Ngày | Cổng / module | Thời gian | Tổng byte | Byte sai/mất | Kết quả | File log |
 |---|---|---|---|---|:-:|---|
 | | | | | | ☐ | |
+| 29/12/2026 | **Mô phỏng Proteus**, ATmega16 thứ hai thay cho máy tính | 600 s | 529.472 | 0 | ☑ mô phỏng | [ảnh](../../simulation/anh/tc4-uart-10-phut.png) |
 
-## TC5 – LCD, keypad, ADC
+Khi cho xung nhịp lệch ±2 % và ±4 %, mô phỏng 60 s vẫn không có byte sai; lệch ±6 % thì bắt đầu sai (xem [simulation/](../../simulation/README.md)).
+
+## TC5 – LCD, ADC
 
 > Kế hoạch: *LCD hiển thị rõ; nhận đúng 16/16 phím trong 20 lần thử mỗi phím; ADC thay đổi đơn điệu khi xoay biến trở.*
 
-**LCD:** ☐ hiển thị rõ cả 2 dòng (ảnh: ………)
+**LCD:** nội dung đúng cả 2 dòng ([ảnh](../images/bai-09-adc-lcd.jpg)), nhưng chữ mờ khi nhìn thẳng (đèn nền không nối, tương phản cố định bằng `R5` 470 Ω).
 
-**Keypad** (bài `10_keypad`, nhấn mỗi phím 20 lần, dòng 2 của LCD hiện đủ 16 ký tự là đạt):
-
-| Phím | 1 | 2 | 3 | A | 4 | 5 | 6 | B | 7 | 8 | 9 | C | * | 0 | # | D |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Số lần nhận đúng / 20 | | | | | | | | | | | | | | | | |
-
-Log UART: `python tools/serial_log.py COMx --out docs/do-kiem/logs/keypad.txt`
+**Bàn phím 4x4:** không thực hiện, vì không có bàn phím để thử (xem [điều chỉnh so với kế hoạch](../ke-hoach/README.md)).
 
 **ADC** (bài `09_adc_lcd`, xoay VR1 từ đầu này sang đầu kia):
 
@@ -89,6 +97,16 @@ Log UART: `python tools/serial_log.py COMx --out docs/do-kiem/logs/keypad.txt`
 | 1/2 | | | | |
 | 3/4 | | | | |
 | Sát VCC | | | | |
+
+**Mô phỏng** (Proteus, 29/12/2026, [ảnh](../../simulation/anh/bai09-adc-50.png)):
+
+| Vị trí biến trở | ADC đọc | U tính (V) | U vôn kế tại PA0 (V) |
+|:-:|:-:|:-:|:-:|
+| 0 % | 0 | 0,00 | 0,00 |
+| 25 % | 256 | 1,25 | 1,25 |
+| 50 % | 512 | 2,50 | 2,50 |
+| 75 % | 768 | 3,75 | 3,75 |
+| 100 % | 1023 | 5,00 | 5,00 |
 
 ☐ Giá trị tăng đơn điệu khi xoay (log: `logs/adc.txt`)
 

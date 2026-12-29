@@ -27,6 +27,8 @@ Khi RW = 1 và E = 1, LCD xuất dữ liệu ra PC0–PC7. Nếu lúc đó Port 
 
 Không dùng cả hai cùng lúc. Khi dùng LCD thì rút JP2 để tắt anode của LED 7 thanh.
 
+LCD cắm ở J7 dùng cả PC0–PC7 làm bus dữ liệu, nên không nối thêm cảm biến vào Port C. Ví dụ DHT22 nối vào PC7 sẽ kéo chân xuống 0 đúng lúc vi điều khiển đang xuất mức 1 cho D7. Vì vậy DHT22 được đặt ở PA1.
+
 ## 5. UART
 
 - PD0 (RX) không đặt output khi đang cắm module USB-UART, vì TX của module cũng đang xuất vào chân này.

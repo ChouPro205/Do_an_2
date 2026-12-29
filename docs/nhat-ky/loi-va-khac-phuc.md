@@ -51,6 +51,33 @@ Mỗi lỗi ghi theo mẫu: hiện tượng → nguyên nhân → cách sửa �
 - **Cách sửa:** viết lại vòng đọc 40 bit nội tuyến trực tiếp trong `dht_read()` (không gọi hàm con), dùng bộ đếm 8 bit `Timer2` (`TCNT2`, prescaler = 1 ở 1 MHz → 1 tick = 1 µs, đọc bằng một lệnh duy nhất) với ngưỡng `48 µs` và chu kỳ đọc `2,5 s` (lớn hơn tối thiểu `2 s` của DHT22). Nạp lại kiểm thử hiển thị nhiệt độ và độ ẩm ổn định liên tục.
 - **Bài học:** với giao thức 1-Wire nhạy thời gian cỡ vài chục µs trên AVR chạy 1 MHz, tránh gọi hàm phụ và đọc thanh ghi 16 bit trong vòng lặp đọc bit; ưu tiên bộ đếm 8 bit và tuân thủ chu kỳ lấy mẫu tối thiểu của cảm biến.
 
+## Lỗi 07 – Không biên dịch được ở chế độ LCD song song
+
+- **Ngày:** 29/12/2026
+- **Hiện tượng:** build với `LCD_USE_I2C = 0` báo `'lcd_i2c_found' undeclared`, `'lcd_bl_mask' undeclared` trong `lcd.c`.
+- **Nguyên nhân:** khi thêm chế độ I2C (22/12), hai hàm `lcd_i2c_detected_addr()` và `lcd_backlight()` bị chép nhầm vào cả nhánh song song của `#if LCD_USE_I2C`. Các biến chúng dùng chỉ có ở nhánh I2C. Lúc đó chỉ build chế độ I2C nên không phát hiện ra.
+- **Cách sửa:** bỏ hai hàm này khỏi nhánh song song. Chương trình `test_lcd_i2c` có file `cflags.txt` riêng để luôn build ở chế độ I2C.
+- **Bài học:** code có nhiều cấu hình `#if` thì phải build thử đủ các cấu hình, không chỉ cấu hình đang dùng.
+
+## Lỗi 08 – DHT22 báo `Khong phan hoi!` sau khi chuyển sang `J3`
+
+- **Ngày:** 29/12/2026
+- **Hiện tượng:** nối `OUT` của DHT22 vào `J3` rồi chạy `13_dht_lcd`, LCD báo `Loi doc DHT PA1` / `Khong phan hoi!`.
+- **Nguyên nhân:** dây `OUT` cắm vào chân 7 (`PA6`) thay vì chân 2 (`PA1`) do đếm chân từ nhầm đầu. `J3` đếm từ phía LED nguồn `D2`, còn `J5` ngay bên dưới lại đếm từ phía `J8`.
+- **Cách tìm:** viết chương trình ngắn gửi xung Start lần lượt ra `PA1`–`PA7`, `PB4`, `PC0`–`PC7` rồi đếm số lần đổi mức. Chỉ `PA6` có phản hồi với 84 lần đổi mức, đúng bằng một khung dữ liệu DHT22 đầy đủ, nên cảm biến vẫn tốt và chỉ sai chân.
+- **Cách sửa:** chuyển dây `OUT` sang chân 2 của `J3`. Bài 13 chạy đúng, đọc 22,7 °C và 52,6 %.
+- **Bài học:** trước khi cắm phải xác định chân 1 của từng header, không suy ra từ header bên cạnh.
+- **Minh chứng:** [ảnh](../images/bai-13-dht-lcd.jpg)
+
+## Lỗi 09 – Nhiệt độ âm làm mất chữ `C` trên LCD (bài 13)
+
+- **Ngày:** 29/12/2026
+- **Hiện tượng:** chạy mô phỏng `13_dht_lcd` trên Proteus, đặt DHT22 ở −10,0 °C thì dòng nhiệt độ dài quá 16 ký tự, chữ `C` bị đẩy ra ngoài màn hình.
+- **Nguyên nhân:** hàm in số chỉ tính cho giá trị dương có 2 chữ số phần nguyên. Thêm dấu trừ hoặc độ ẩm 100,0 % thì chuỗi dài thêm 1 ký tự.
+- **Cách sửa:** cho `lcd_put_x10()` luôn in đủ 5 ô, căn phải (`" 22.7"`, `"-10.5"`, `"100.0"`) và rút ngắn nhãn. Mô phỏng lại ở −20,0 đến 40,0 °C và 20,5 đến 100,0 % đều hiện đủ. Bản sửa này chưa nạp lại lên KIT.
+- **Bài học:** khi in số lên LCD phải thử cả giá trị dài nhất, không chỉ giá trị gặp trong phòng.
+- **Minh chứng:** [ảnh mô phỏng](../../simulation/anh/bai13-dht22.png)
+
 ---
 
 <!--

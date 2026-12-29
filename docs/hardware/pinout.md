@@ -7,7 +7,7 @@
 | Chân | Chân chip | Trên KIT | Dùng trong code | Lưu ý |
 |---|:-:|---|---|---|
 | PA0 / ADC0 | 40 | Con chạy biến trở VR1 (nối thẳng) + C6 | ADC kênh 0 | **Không đặt output, không bật pull-up.** Xoay biến trở sát VCC/GND là chập chân |
-| PA1 | 39 | – | Keypad cột C1 | |
+| PA1 | 39 | – | **DHT22 (`OUT`)**; keypad cột C1 nếu gắn bàn phím | `J3` chân 2. Không dùng hai thứ cùng lúc |
 | PA2 | 38 | – | Keypad cột C2 | |
 | PA3 | 37 | – | Keypad cột C3 | |
 | PA4 | 36 | – | Keypad hàng R1 | |
@@ -30,19 +30,19 @@
 
 ## Port C – header J5 (chân 1 = PC0 ở DƯỚI CÙNG … chân 8 = PC7 ở TRÊN CÙNG)
 
-Dùng chung cho LED 7 thanh và LCD. **Không dùng cả hai cùng lúc**: khi dùng LCD (kể cả LCD I2C trên PC0/PC1) thì rút JP2.
+Dùng chung cho LED 7 thanh và LCD. **Không dùng cả hai cùng lúc**: khi dùng LCD thì rút JP2. LCD cắm ở `J7` chiếm cả 8 chân nên không nối thiết bị khác vào `J5`.
 PC2–PC5 bị JTAG chiếm nếu fuse JTAGEN còn bật. Code tắt JTAG bằng phần mềm trong `board_init()`.
 
-| Chân | Chân chip | LED 7 thanh | LCD I2C (`LCD_USE_I2C=1`) | LCD song song `J7` (`LCD_USE_I2C=0`) |
+| Chân | Chân chip | LED 7 thanh | LCD song song `J7` (mặc định) | LCD I2C (build với `-LcdI2C`) |
 |---|:-:|:-:|---|---|
-| PC0 / SCL | 22 | e | **SCL** (`J5` chân 1 – dưới cùng) | D0 |
-| PC1 / SDA | 23 | d | **SDA** (`J5` chân 2 – thứ 2 từ dưới) | D1 |
-| PC2 / TCK | 24 | c | – | D2 |
-| PC3 / TMS | 25 | dp | – | D3 |
-| PC4 / TDO | 26 | b | – | D4 |
-| PC5 / TDI | 27 | a | – | D5 |
-| PC6 / TOSC1 | 28 | f | – | D6 |
-| PC7 / TOSC2 | 29 | g | – | D7 |
+| PC0 / SCL | 22 | e | D0 | SCL (`J5` chân 1 – dưới cùng) |
+| PC1 / SDA | 23 | d | D1 | SDA (`J5` chân 2 – thứ 2 từ dưới) |
+| PC2 / TCK | 24 | c | D2 | – |
+| PC3 / TMS | 25 | dp | D3 | – |
+| PC4 / TDO | 26 | b | D4 | – |
+| PC5 / TDI | 27 | a | D5 | – |
+| PC6 / TOSC1 | 28 | f | D6 | – |
+| PC7 / TOSC2 | 29 | g | D7 | – |
 
 ## Port D – header JP6 (chân 1 = PD0 … chân 8 = PD7)
 
@@ -90,7 +90,7 @@ Vì sao PD5 luôn bằng 0: nếu RW = 1 và E = 1 thì LCD xuất dữ liệu r
 |:-:|---|:-:|---|
 | 1 | VSS (GND) | 9–14 | D2–D7 (PC2–PC7) |
 | 2 | VDD (5 V) | 15 | A (đèn nền +), **không nối** |
-| 3 | V0, qua R5 1k xuống GND | 16 | K (đèn nền −), **không nối** |
+| 3 | V0, qua R5 xuống GND | 16 | K (đèn nền −), **không nối** |
 | 4 | RS (PD6) | | |
 | 5 | RW (PD5) | | |
 | 6 | E (PD7) | | |
