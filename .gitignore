@@ -6,6 +6,8 @@ build/
 *.map
 *.lst
 *.a
+# File hex dung cho mo phong Proteus thi giu lai
+!simulation/**/*.hex
 
 # Python
 __pycache__/
@@ -20,6 +22,9 @@ desktop.ini
 
 # File tam cua Word/Excel khi dang mo
 ~$*
+
+# Proteus: file cua tung may
+*.workspace
 
 # KiCad local session / backup files
 *.kicad_prl
