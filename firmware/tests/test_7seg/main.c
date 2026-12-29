@@ -11,6 +11,7 @@
  *   3) Tat het 1 s
  *
  * a=PC5 b=PC4 c=PC2 d=PC1 e=PC0 f=PC6 g=PC7 dp=PC3, ghi 0 = sang.
+ * PD5 (RW cua LCD o J7) luon = 0 de LCD khong xuat nguoc ra Port C -> LED8 luon sang.
  */
 #define F_CPU 1000000UL
 #include <avr/io.h>
@@ -32,7 +33,7 @@ static void leds_step(uint8_t n)   /* n = 0..8: so LED don sang */
 {
     uint8_t on = 0;
     for (uint8_t i = 0; i < n && i < 6; i++) on |= (uint8_t)(1 << (2 + i));
-    PORTD = (PORTD & 0x03) | ((uint8_t)~on & 0xFC);
+    PORTD = (PORTD & 0x03) | ((uint8_t)~on & 0xFC & ~(1 << PD5));
 }
 
 int main(void)
@@ -45,7 +46,7 @@ int main(void)
     DDRB = 0x00;               /* PB1..PB4 nut: input */
     DDRC = 0xFF;
     PORTC = 0xFF;
-    PORTD = 0xFF;
+    PORTD = (uint8_t)~(1 << PD5);
     DDRD = 0xFC;               /* PD0 input */
 
     for (;;) {

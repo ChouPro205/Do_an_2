@@ -23,7 +23,6 @@ powershell -ExecutionPolicy Bypass -File tools\flash.ps1 firmware\labs\07_uart
 
 ## Kết quả trên KIT
 
-- Ngày thử:
-- Kết quả: ☐ chạy đúng như mô tả
-- Nhận xét / lỗi gặp phải:
-- Minh chứng (ảnh / video):
+- Chưa thử trên KIT vì không có module USB-UART.
+- Mô phỏng Proteus 29/12/2026: ☑ trả lời đúng `help`, `adc`, `btn`, `led 5`, `err`; chế độ `echo` chạy 600 s với 529.472 byte, 0 byte sai.
+- Minh chứng: [terminal](../../../simulation/anh/bai07-terminal.png), [phép thử 10 phút](../../../simulation/anh/tc4-uart-10-phut.png), mạch trong [simulation/](../../../simulation/README.md).

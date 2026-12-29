@@ -4,6 +4,9 @@
 #   powershell -ExecutionPolicy Bypass -File tools\build.ps1 firmware\labs\01_gpio_led
 #   powershell -ExecutionPolicy Bypass -File tools\build.ps1 -All
 #   ... -FCpu 8000000UL     (chi khi da doi fuse sang thach anh 8 MHz)
+#   ... -LcdI2C             (LCD gan module I2C PCF8574 thay cho LCD song song cam J7)
+#
+# Neu thu muc bai co file cflags.txt thi cac co trong do duoc them vao khi bien dich.
 #
 # avr-gcc lay tu PATH, neu khong co thi tim trong goi Arduino AVR (Arduino IDE).
 # Ket qua: <thu muc bai>\build\<ten bai>.hex
@@ -11,7 +14,8 @@
 param(
     [string]$Project,
     [switch]$All,
-    [string]$FCpu = '1000000UL'
+    [string]$FCpu = '1000000UL',
+    [switch]$LcdI2C
 )
 
 $ErrorActionPreference = 'Stop'
@@ -37,6 +41,7 @@ $size    = Find-Tool 'avr-size'
 $cflags = @('-mmcu=atmega16', "-DF_CPU=$FCpu", '-Os', '-std=gnu99',
             '-Wall', '-Wextra', '-ffunction-sections', '-fdata-sections',
             "-I$common")
+if ($LcdI2C) { $cflags += '-DLCD_USE_I2C=1' }
 
 function Build-One([string]$dir) {
     $dir  = (Resolve-Path $dir).Path
@@ -44,11 +49,16 @@ function Build-One([string]$dir) {
     $out  = Join-Path $dir 'build'
     New-Item -ItemType Directory -Force $out | Out-Null
 
+    # Co rieng cua tung bai (vi du tests\test_lcd_i2c luon can LCD_USE_I2C=1)
+    $extra = @()
+    $ef = Join-Path $dir 'cflags.txt'
+    if (Test-Path $ef) { $extra = @((Get-Content $ef -Raw).Trim() -split '\s+' | Where-Object { $_ -and $cflags -notcontains $_ }) }
+
     # Thu vien dung chung dong goi thanh libkit.a: linker chi lay file nao duoc goi toi
     $objs = @()
     foreach ($c in Get-ChildItem $common -Filter *.c) {
         $o = Join-Path $out ($c.BaseName + '.o')
-        & $gcc @cflags -c $c.FullName -o $o
+        & $gcc @cflags @extra -c $c.FullName -o $o
         if ($LASTEXITCODE) { throw "Loi bien dich $($c.Name)" }
         $objs += $o
     }
@@ -60,7 +70,7 @@ function Build-One([string]$dir) {
     $src = @(Get-ChildItem $dir -Filter *.c | ForEach-Object { $_.FullName })
     $elf = Join-Path $out "$name.elf"
     $hex = Join-Path $out "$name.hex"
-    & $gcc @cflags @src -o $elf "-Wl,--gc-sections,-Map=$out\$name.map" "-L$out" -lkit
+    & $gcc @cflags @extra @src -o $elf "-Wl,--gc-sections,-Map=$out\$name.map" "-L$out" -lkit
     if ($LASTEXITCODE) { throw "Loi build $name" }
     & $objcopy -O ihex -R .eeprom $elf $hex
     Write-Host "== $name ==" -ForegroundColor Cyan

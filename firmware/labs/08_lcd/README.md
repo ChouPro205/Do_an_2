@@ -2,7 +2,7 @@
 
 **Mục tiêu:** Khởi tạo LCD theo datasheet, ghi chuỗi, tạo ký tự riêng trong CGRAM.
 
-**Phần cứng:** LCD 1602 I2C (SCL = PC0, SDA = PC1), **rút JP2**. Dùng LCD song song cắm J7 thì build với `-DLCD_USE_I2C=0`.
+**Phần cứng:** LCD 16x2 song song cắm vào J7, **rút JP2**. Dùng LCD gắn module I2C (SCL = PC0, SDA = PC1) thì build thêm `-LcdI2C`.
 
 ## Hoạt động
 
@@ -23,7 +23,9 @@ powershell -ExecutionPolicy Bypass -File tools\flash.ps1 firmware\labs\08_lcd
 
 ## Kết quả trên KIT
 
-- Ngày thử:
-- Kết quả: ☐ chạy đúng như mô tả
-- Nhận xét / lỗi gặp phải:
+LCD qua I2C: đã chạy đúng ngày 22/12/2026. LCD song song ở J7:
+
+- Ngày thử: 29/12/2026
+- Kết quả: ☑ chạy đúng như mô tả
+- Nhận xét / lỗi gặp phải: Nội dung hiển thị đúng cả 4 màn hình. Chữ mờ, nhìn nghiêng mới rõ, nhìn thẳng không đọc được; có thể do đèn nền không được nối và độ tương phản cố định bằng `R5` (470 Ω).
 - Minh chứng (ảnh / video):

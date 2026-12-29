@@ -1,11 +1,12 @@
 /*
  * dht.h - driver cam bien nhiet do - do am DHT11 / DHT22 (1-Wire)
  *
- * Mac dinh noi chan OUT cua DHT vao PC7 (J5 / Port-C chan tren cung),
- * VCC = 5V (J7 lo 2 hoac J8-4), GND = 0V (J7 lo 1 hoac J8-6).
- * Rut jumper JP2 khi dung LCD I2C + DHT tren Port C.
+ * Mac dinh noi chan OUT cua DHT vao PA1 (J3 chan 2, chan 39 cua chip),
+ * VCC = 5V (J8-4), GND = 0V (J8-6).
+ * KHONG noi vao Port C khi LCD song song dang cam J7: PC0..PC7 la bus du lieu LCD,
+ * DHT va vi dieu khien se cung xuat nguoc nhau tren mot chan.
  *
- * Dung Timer1 do do rong xung o do phan giai chinh xac 1 us (ho tro ca 1 MHz va 8 MHz),
+ * Dung Timer2 do do rong xung o do phan giai chinh xac 1 us (ho tro ca 1 MHz va 8 MHz),
  * tu dong nhan dien dinh dang DHT11 va DHT22.
  */
 #ifndef DHT_H
@@ -14,10 +15,10 @@
 #include "board.h"
 
 #ifndef DHT_PORT
-#define DHT_PORT PORTC
-#define DHT_DDR  DDRC
-#define DHT_PINR PINC
-#define DHT_BIT  PC7
+#define DHT_PORT PORTA
+#define DHT_DDR  DDRA
+#define DHT_PINR PINA
+#define DHT_BIT  PA1
 #endif
 
 typedef enum {

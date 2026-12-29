@@ -23,7 +23,7 @@ powershell -ExecutionPolicy Bypass -File tools\flash.ps1 firmware\labs\09_adc_lc
 
 ## Kết quả trên KIT
 
-- Ngày thử:
-- Kết quả: ☐ chạy đúng như mô tả
-- Nhận xét / lỗi gặp phải:
-- Minh chứng (ảnh / video):
+- Ngày thử: 29/12/2026
+- Kết quả: ☑ chạy đúng như mô tả
+- Nhận xét / lỗi gặp phải: LCD hiện ADC = 127, 0.62V, đúng với công thức 127 × 5000 / 1024 = 620 mV. Thanh mức dài 9 nấc trên 80, đúng tỉ lệ. Chưa ghi số liệu ở nhiều vị trí của VR1 và chưa so với đồng hồ đo.
+- Minh chứng (ảnh / video): [ảnh](../../../docs/images/bai-09-adc-lcd.jpg)

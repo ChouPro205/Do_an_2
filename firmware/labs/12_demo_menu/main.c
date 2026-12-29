@@ -1,7 +1,7 @@
 /*
  * Bai 12 - Chuong trinh demo tich hop (FR8): menu chon chuc nang tren LCD
  *
- * Phan cung: LCD I2C o PC0/PC1 (rut JP2), keypad 4x4, coi o PD4, USB-UART o J8 (tuy chon).
+ * Phan cung: LCD song song o J7 (rut JP2), coi o PD4, USB-UART o J8 (tuy chon).
  *
  * Dieu khien menu:
  *   B1: len    B2: xuong    B3: chon    B4: thoat ve menu (trong moi chuc nang)
@@ -10,18 +10,16 @@
  *   1 LED chay   - LED5/LED6 nhay, toc do theo bien tro
  *   2 Von ke     - ADC kenh 0
  *   3 PWM LED7   - do sang theo bien tro
- *   4 Ban phim   - hien phim, coi bip
- *   5 UART       - hien ky tu nhan tu may tinh, phan hoi lai
- *   6 Bam gio    - Timer0 1 ms; B1 chay/dung, B2 ve 0
- *   7 Coi        - B1/B2/B3 = Do/Mi/Sol
- *   8 Thong tin  - F_CPU, thoi gian chay
+ *   4 UART       - hien ky tu nhan tu may tinh, phan hoi lai
+ *   5 Bam gio    - Timer0 1 ms; B1 chay/dung, B2 ve 0
+ *   6 Coi        - B1/B2/B3 = Do/Mi/Sol
+ *   7 Thong tin  - F_CPU, thoi gian chay
  */
 #include "board.h"
 #include "buttons.h"
 #include "lcd.h"
 #include "adc.h"
 #include "uart.h"
-#include "keypad.h"
 #include "buzzer.h"
 #include "pwm.h"
 #include "tick.h"
@@ -36,12 +34,11 @@
 static const char m1[] PROGMEM = "1.LED chay";
 static const char m2[] PROGMEM = "2.Von ke ADC";
 static const char m3[] PROGMEM = "3.PWM do sang";
-static const char m4[] PROGMEM = "4.Ban phim 4x4";
-static const char m5[] PROGMEM = "5.UART echo";
-static const char m6[] PROGMEM = "6.Bam gio";
-static const char m7[] PROGMEM = "7.Coi buzzer";
-static const char m8[] PROGMEM = "8.Thong tin KIT";
-static PGM_P const menu[] PROGMEM = { m1, m2, m3, m4, m5, m6, m7, m8 };
+static const char m4[] PROGMEM = "4.UART echo";
+static const char m5[] PROGMEM = "5.Bam gio";
+static const char m6[] PROGMEM = "6.Coi buzzer";
+static const char m7[] PROGMEM = "7.Thong tin KIT";
+static PGM_P const menu[] PROGMEM = { m1, m2, m3, m4, m5, m6, m7 };
 #define N_MENU ((uint8_t)(sizeof(menu) / sizeof(menu[0])))
 
 static void title(const char *s1, const char *s2)
@@ -114,24 +111,6 @@ static void app_pwm(void)
     }
     pwm_stop();
     buzzer_init();      /* tra PD4 ve cho coi */
-}
-
-static void app_keypad(void)
-{
-    title(PSTR("Ban phim 4x4"), PSTR("Phim: "));
-    uint8_t col = 6;
-    while (!poll_exit(0)) {
-        char k = keypad_poll();
-        if (k) {
-            if (col >= 16) {
-                lcd_fill(1, 6, 10, ' ');
-                col = 6;
-            }
-            lcd_goto(1, col++);
-            lcd_putc(k);
-            buzzer_beep(1000, 30);
-        }
-    }
 }
 
 static void app_uart(void)
@@ -214,7 +193,7 @@ static void app_info(void)
 
 typedef void (*app_fn)(void);
 static const app_fn apps[N_MENU] PROGMEM = {
-    app_led, app_volt, app_pwm, app_keypad, app_uart, app_stopwatch, app_buzzer, app_info
+    app_led, app_volt, app_pwm, app_uart, app_stopwatch, app_buzzer, app_info
 };
 
 /* ------------------------------------------------------------------ */
@@ -235,12 +214,11 @@ int main(void)
     lcd_init();
     adc_init();
     uart_init();
-    keypad_init();
     buzzer_init();
     tick_init();
     sei();
 
-    title(PSTR("KIT ATmega16 DA2"), PSTR("B1/B2 chon, B3 OK"));
+    title(PSTR("KIT ATmega16 DA2"), PSTR("B1/B2 chon B3 OK"));
     uart_puts_P(PSTR("\r\n=== KIT ATmega16 - demo tich hop ===\r\n"));
     buzzer_beep(880, 80);
     _delay_ms(1500);

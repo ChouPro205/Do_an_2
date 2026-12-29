@@ -24,7 +24,7 @@ powershell -ExecutionPolicy Bypass -File tools\flash.ps1 firmware\labs\06_pwm
 
 ## Kết quả trên KIT
 
-- Ngày thử:
-- Kết quả: ☐ chạy đúng như mô tả
-- Nhận xét / lỗi gặp phải:
-- Minh chứng (ảnh / video):
+- Ngày thử: 29/12/2026
+- Kết quả: ☑ chạy đúng như mô tả
+- Nhận xét / lỗi gặp phải: VR1 chỉnh độ sáng LED7 đúng, LED 7 thanh hiện mức 0–9, nút PB1 chuyển sang chế độ tự động sáng/tối dần đúng.
+- Minh chứng (ảnh / video): 

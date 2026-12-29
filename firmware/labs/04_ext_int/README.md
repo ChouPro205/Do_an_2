@@ -23,7 +23,7 @@ powershell -ExecutionPolicy Bypass -File tools\flash.ps1 firmware\labs\04_ext_in
 
 ## Kết quả trên KIT
 
-- Ngày thử:
-- Kết quả: ☐ chạy đúng như mô tả
-- Nhận xét / lỗi gặp phải:
-- Minh chứng (ảnh / video):
+- Ngày thử: 29/12/2026
+- Kết quả: ☑ chạy đúng như mô tả
+- Nhận xét / lỗi gặp phải: Ngắt INT2 đếm đúng. Trong ảnh LED 7 thanh hiện 7, chỉ LED5 trong ba LED5–LED7 sáng (3 bit thấp = 1), khớp với giá trị đếm 17. Chưa ghi số liệu đếm khi tắt chống dội.
+- Minh chứng (ảnh / video): [ảnh](../../../docs/images/bai-04-ext-int.jpg)

@@ -23,7 +23,7 @@ powershell -ExecutionPolicy Bypass -File tools\flash.ps1 firmware\labs\05_timer
 
 ## Kết quả trên KIT
 
-- Ngày thử:
-- Kết quả: ☐ chạy đúng như mô tả
-- Nhận xét / lỗi gặp phải:
-- Minh chứng (ảnh / video):
+- Ngày thử: 29/12/2026
+- Kết quả: ☑ chạy đúng như mô tả
+- Nhận xét / lỗi gặp phải: Đếm giây, hàng chục trên LED5–LED7, nút PB1 dừng/chạy và PB3 về 0 đều đúng. Chưa đo sai số so với đồng hồ bấm giờ.
+- Minh chứng (ảnh / video): 

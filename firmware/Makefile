@@ -4,6 +4,7 @@
 #   make LAB=labs/01_gpio_led          build 1 bai
 #   make LAB=labs/01_gpio_led flash    build va nap qua USBasp (chi ghi Flash)
 #   make all-labs                      build tat ca
+#   make ... EXTRA=-DLCD_USE_I2C=1     LCD gan module I2C thay cho LCD song song o J7
 #   make clean LAB=labs/01_gpio_led
 #
 # Makefile nay KHONG co lenh ghi fuse/lock.
@@ -19,7 +20,8 @@ SIZE    = avr-size
 AVRDUDE = avrdude
 
 CFLAGS  = -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -std=gnu99 -Wall -Wextra \
-          -ffunction-sections -fdata-sections -Icommon
+          -ffunction-sections -fdata-sections -Icommon \
+          $(EXTRA) $(shell cat $(LAB)/cflags.txt 2>/dev/null)
 
 NAME    = $(notdir $(LAB))
 OUT     = $(LAB)/build

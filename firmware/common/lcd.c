@@ -212,17 +212,6 @@ void lcd_init(void)
     lcd_cmd(0x0C);   /* bat hien thi, tat con tro */
 }
 
-uint8_t lcd_i2c_detected_addr(void)
-{
-    return lcd_i2c_found;
-}
-
-void lcd_backlight(uint8_t on)
-{
-    lcd_bl_mask = on ? LCD_PIN_BL : 0;
-    pcf_write(lcd_bl_mask);
-}
-
 #endif
 
 void lcd_clear(void)

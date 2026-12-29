@@ -22,7 +22,7 @@ powershell -ExecutionPolicy Bypass -File tools\flash.ps1 firmware\labs\02_button
 
 ## Kết quả trên KIT
 
-- Ngày thử:
-- Kết quả: ☐ chạy đúng như mô tả
-- Nhận xét / lỗi gặp phải:
-- Minh chứng (ảnh / video):
+- Ngày thử: 29/12/2026
+- Kết quả: ☑ chạy đúng như mô tả
+- Nhận xét / lỗi gặp phải: nút bật tắt đúng LED tương ứng, LED 7 thanh đếm số lần nhấn, dấu chấm sáng khi đếm từ 10 trở lên.
+- Minh chứng (ảnh / video): [ảnh](../../../docs/images/bai-02-button.jpg)

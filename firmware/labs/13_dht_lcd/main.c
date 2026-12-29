@@ -1,9 +1,9 @@
 /*
- * Bai 13 - Do nhiet do va do am bang cam bien DHT11 / DHT22, hien thi LCD I2C
+ * Bai 13 - Do nhiet do va do am bang cam bien DHT11 / DHT22, hien thi LCD
  *
  * Phan cung:
- *   - LCD 1602 I2C: SCL=PC0 (J5-1 duoi cung), SDA=PC1 (J5-2), VCC=J8-4, GND=J8-6
- *   - Cam bien DHT: OUT=PC7 (J5-8 tren cung), VCC=5V (J7-2), GND=0V (J7-1)
+ *   - LCD 1602 song song cam thang vao J7 (xem lcd.h)
+ *   - Cam bien DHT: OUT=PA1 (J3-2), VCC=5V (J8-4), GND=0V (J8-6)
  *   - Rut jumper JP2 (tat LED 7 thanh dung chung Port C).
  *
  * Nut nhan:
@@ -23,21 +23,27 @@ static const uint8_t ch_deg[8] PROGMEM = {
     0x06, 0x09, 0x09, 0x06, 0x00, 0x00, 0x00, 0x00
 };
 
+/* In gia tri x10, canh phai trong 5 o: " 22.7", "  0.5", "-10.5", "100.0".
+ * Do dai co dinh nen dong LCD khong bao gio vuot 16 ky tu, ke ca khi nhiet do am. */
 static void lcd_put_x10(int16_t v)
 {
-    if (v < 0) {
-        lcd_putc('-');
-        v = (int16_t)-v;
+    uint8_t neg = (v < 0);
+    uint16_t u = (uint16_t)(neg ? -v : v);
+    char b[5];
+
+    b[4] = (char)('0' + u % 10); u /= 10;
+    b[3] = '.';
+    b[2] = (char)('0' + u % 10); u /= 10;
+    b[1] = ' ';
+    b[0] = ' ';
+    if (u) {
+        b[1] = (char)('0' + u % 10); u /= 10;
+        if (u) b[0] = (char)('0' + u % 10);
+        else if (neg) b[0] = '-';
+    } else if (neg) {
+        b[1] = '-';
     }
-    uint16_t u = (uint16_t)v;
-    uint16_t ip = u / 10;
-    uint8_t  dp = (uint8_t)(u % 10);
-    if (ip >= 100) lcd_putc((char)('0' + (ip / 100) % 10));
-    if (ip >= 10)  lcd_putc((char)('0' + (ip / 10) % 10));
-    else           lcd_putc(' ');
-    lcd_putc((char)('0' + (ip % 10)));
-    lcd_putc('.');
-    lcd_putc((char)('0' + dp));
+    for (uint8_t i = 0; i < 5; i++) lcd_putc(b[i]);
 }
 
 static void uart_put_x10(int16_t v)
@@ -55,13 +61,13 @@ static void show_reading(const dht_data_t *d, uint8_t detail, uint8_t pulse)
 {
     if (!detail) {
         lcd_goto(0, 0);
-        lcd_puts_P(PSTR("Nhiet do: "));
+        lcd_puts_P(PSTR("Nhiet do:"));
         lcd_put_x10(d->temp_x10);
         lcd_putc(0);       /* ky tu do C */
         lcd_putc('C');
 
         lcd_goto(1, 0);
-        lcd_puts_P(PSTR("Do am:    "));
+        lcd_puts_P(PSTR("Do am:   "));
         lcd_put_x10((int16_t)d->humi_x10);
         lcd_putc('%');
         lcd_putc(pulse ? '.' : ' ');
@@ -69,9 +75,9 @@ static void show_reading(const dht_data_t *d, uint8_t detail, uint8_t pulse)
         lcd_goto(0, 0);
         lcd_puts_P(d->is_dht22 ? PSTR("Cam bien: DHT22 ") : PSTR("Cam bien: DHT11 "));
         lcd_goto(1, 0);
-        lcd_puts_P(PSTR("T:"));
+        lcd_puts_P(PSTR("T"));
         lcd_put_x10(d->temp_x10);
-        lcd_puts_P(PSTR("C H:"));
+        lcd_puts_P(PSTR("C H"));
         lcd_put_x10((int16_t)d->humi_x10);
         lcd_putc('%');
     }
@@ -80,7 +86,7 @@ static void show_reading(const dht_data_t *d, uint8_t detail, uint8_t pulse)
 static void show_error(dht_status_t st)
 {
     lcd_goto(0, 0);
-    lcd_puts_P(PSTR("Loi doc DHT PC7 "));
+    lcd_puts_P(PSTR("Loi doc DHT PA1 "));
     lcd_goto(1, 0);
     if (st == DHT_ERR_NO_RESP) {
         lcd_puts_P(PSTR("Khong phan hoi! "));
@@ -103,8 +109,8 @@ int main(void)
     lcd_create_char(0, ch_deg);
     lcd_clear();
     lcd_goto(0, 0); lcd_puts_P(PSTR("KIT ATmega16 DHT"));
-    lcd_goto(1, 0); lcd_puts_P(PSTR("Dang doc PC7... "));
-    uart_puts_P(PSTR("\r\n=== Bai 13: DHT11/DHT22 -> LCD I2C ===\r\n"));
+    lcd_goto(1, 0); lcd_puts_P(PSTR("Dang doc PA1... "));
+    uart_puts_P(PSTR("\r\n=== Bai 13: DHT11/DHT22 -> LCD ===\r\n"));
 
     /* Cho cam bien DHT on dinh ~1.5 s sau khi cap nguon */
     _delay_ms(1500);
@@ -141,7 +147,7 @@ int main(void)
                 uart_put_x10((int16_t)data.humi_x10);
                 uart_puts_P(PSTR("%\r\n"));
             } else {
-                led_write(1 << PD7);          /* D10 sang = loi doc */
+                led_write(1 << PD3);          /* D6 sang = loi doc (PD7 la E cua LCD) */
                 show_error(st);
                 uart_puts_P(PSTR("DHT err="));
                 uart_put_u16((uint16_t)st);

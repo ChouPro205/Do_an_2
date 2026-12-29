@@ -22,7 +22,7 @@ powershell -ExecutionPolicy Bypass -File tools\flash.ps1 firmware\labs\01_gpio_l
 
 ## Kết quả trên KIT
 
-- Ngày thử:
-- Kết quả: ☐ chạy đúng như mô tả
-- Nhận xét / lỗi gặp phải:
-- Minh chứng (ảnh / video):
+- Ngày thử: 29/12/2026
+- Kết quả: ☑ chạy đúng như mô tả
+- Nhận xét / lỗi gặp phải: bốn hiệu ứng chạy đúng, LED8 luôn sáng như thiết kế.
+- Minh chứng (ảnh / video): [ảnh](../../../docs/images/bai-01-gpio-led.jpg)

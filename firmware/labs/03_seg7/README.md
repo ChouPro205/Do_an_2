@@ -23,7 +23,7 @@ powershell -ExecutionPolicy Bypass -File tools\flash.ps1 firmware\labs\03_seg7
 
 ## Kết quả trên KIT
 
-- Ngày thử:
-- Kết quả: ☐ chạy đúng như mô tả
-- Nhận xét / lỗi gặp phải:
-- Minh chứng (ảnh / video):
+- Ngày thử: 29/12/2026
+- Kết quả: ☑ chạy đúng như mô tả
+- Nhận xét / lỗi gặp phải: đếm 0–F, dừng, đổi chiều, về 0 và chế độ thử từng đoạn đều chạy đúng.
+- Minh chứng (ảnh / video): [ảnh](../../../docs/images/bai-03-seg7.jpg)

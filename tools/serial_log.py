@@ -1,6 +1,6 @@
 """Ghi lai moi dong KIT gui qua UART vao file log, kem moc thoi gian.
 
-Dung de luu minh chung cho bai 09 (ADC), bai 10 (keypad), demo...
+Dung de luu minh chung cho bai 09 (ADC), bai 13 (DHT22), demo...
 
     pip install pyserial
     python tools/serial_log.py COM5

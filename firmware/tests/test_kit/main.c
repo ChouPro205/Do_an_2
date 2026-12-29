@@ -18,6 +18,8 @@
  *  - PA0 luon la INPUT (con chay bien tro noi thang).
  *  - PD0 (RX) khong dat output.
  *  - Khong dung LCD (Port C dung cho LED 7 thanh, can cam jumper JP2).
+ *  - PD5 la chan RW cua LCD o J7: luon giu muc 0 de LCD (neu dang cam) khong xuat
+ *    du lieu nguoc ra Port C. Vi vay LED8 luon sang.
  */
 #define F_CPU 1000000UL
 
@@ -57,10 +59,11 @@ static void seg_show(uint8_t d, uint8_t dp)
 
 /* ---- LED don PD2..PD7, ghi 0 = sang. PD0/PD1 de cho UART ---- */
 #define LED_MASK 0xFC
+#define LCD_RW   (1 << PD5)       /* luon = 0 */
 
 static void leds_show(uint8_t on_bits)  /* bit 2..7 = LED5..LED10 */
 {
-    PORTD = (PORTD & ~LED_MASK) | ((uint8_t)~on_bits & LED_MASK);
+    PORTD = (PORTD & ~LED_MASK) | ((uint8_t)~on_bits & LED_MASK & ~LCD_RW);
 }
 
 /* ---- UART 9600 8N1 @ 1 MHz: U2X=1, UBRR=12 (sai so 0.2%) ---- */
@@ -115,7 +118,7 @@ int main(void)
     PORTB = 0x00;
     DDRC  = 0xFF;                 /* LED 7 thanh */
     PORTC = 0xFF;                 /* tat */
-    PORTD = 0xFF;                 /* LED tat, PD0 keo len noi */
+    PORTD = (uint8_t)~LCD_RW;     /* LED tat (tru LED8), PD0 keo len noi */
     DDRD  = LED_MASK;             /* PD2..PD7 output, PD0 input */
 
     uart_init();

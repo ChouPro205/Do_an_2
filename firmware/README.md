@@ -17,11 +17,12 @@ Viết bằng C (avr-gcc, avr-libc) cho ATmega16. Mặc định `F_CPU = 1 MHz` 
 | `board.h/.c` | Mô tả chân KIT, `board_init()` tắt JTAG và đặt hướng chân an toàn, `led_write()` |
 | `buttons` | Đọc B1–B4, chống dội, phát hiện cạnh nhấn |
 | `seg7` | LED 7 thanh anode chung |
-| `lcd` | LCD 16x2 HD44780 qua I2C PCF8574 (mặc định) hoặc song song 8 bit, ký tự CGRAM |
+| `lcd` | LCD 16x2 HD44780 song song 8 bit ở `J7` (mặc định) hoặc qua I2C PCF8574 (`-LcdI2C`), ký tự CGRAM |
+| `dht` | Cảm biến DHT11/DHT22 ở PA1, đo độ rộng xung bằng Timer2 |
 | `uart` | USART 9600 8N1, nhận bằng ngắt + bộ đệm vòng, đếm lỗi |
 | `adc` | ADC 10 bit, tham chiếu AVCC, đổi ra mV |
 | `tick` | Timer0 CTC 1 ms, `millis()` |
-| `keypad` | Quét bàn phím 4x4 (PA1–PA7, PB4) |
+| `keypad` | Quét bàn phím 4x4 (PA1–PA7, PB4). Chưa thử trên phần cứng vì không có bàn phím; trùng PA1 với DHT22 |
 | `buzzer` | Còi ở PD4, tạo tần số bằng Timer1 |
 | `pwm` | Fast PWM 8 bit trên OC1B (PD4) |
 | `fmt` | Đổi số ra chuỗi (thay `printf`) |
@@ -35,6 +36,7 @@ Mọi bài đều gọi `board_init()` đầu tiên. Các quy tắc an toàn (kh
 powershell -ExecutionPolicy Bypass -File tools\build.ps1 firmware\labs\05_timer
 powershell -ExecutionPolicy Bypass -File tools\build.ps1 -All
 powershell -ExecutionPolicy Bypass -File tools\build.ps1 firmware\labs\05_timer -FCpu 8000000UL   # chỉ khi đã đổi fuse
+powershell -ExecutionPolicy Bypass -File tools\build.ps1 firmware\labs\08_lcd -LcdI2C             # LCD gắn module I2C
 ```
 
 ```sh
@@ -57,8 +59,8 @@ make all-labs
 | 07_uart | 1846 B | 103 B |
 | 08_lcd | 1650 B | 8 B |
 | 09_adc_lcd | 1874 B | 74 B |
-| 10_keypad | 1648 B | 90 B |
 | 11_buzzer | 838 B | 4 B |
-| 12_demo_menu | 4084 B | 78 B |
+| 12_demo_menu | 3762 B | 76 B |
+| 13_dht_lcd | 2574 B | 76 B |
 
 ATmega16 có 16 KB Flash và 1 KB SRAM.

@@ -8,6 +8,9 @@
  *   Cot  C1..C3 : PA1..PA3  (J3 chan 2..4)
  *   Cot  C4     : PB4       (J4 chan 5)
  *
+ * PA1 hien dang danh cho cam bien DHT22 (dht.h). Muon dung ban phim thi phai doi
+ * chan DHT_* sang chan khac.
+ *
  * Quet: moi lan chi keo 1 hang xuong 0, cac hang con lai de input (tro khang cao)
  * nen bam nhieu phim cung luc cung khong chap chan. Cot la input co keo len.
  * Neu ban phim cam nguoc chieu, sua bang keymap trong keypad.c.

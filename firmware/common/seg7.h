@@ -1,7 +1,7 @@
 /*
  * seg7.h - LED 7 thanh D11 anode chung tren Port C
  *
- * Anode cap VCC qua jumper JP2, moi doan qua R6..R13 1k. Ghi 0 = doan sang.
+ * Anode cap VCC qua jumper JP2, moi doan qua R6..R13 (470 ohm). Ghi 0 = doan sang.
  *   a=PC5 b=PC4 c=PC2 d=PC1 e=PC0 f=PC6 g=PC7 dp=PC3
  *
  * Port C dung chung voi LCD. Khi dung LCD thi rut JP2.

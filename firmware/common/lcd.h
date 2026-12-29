@@ -1,13 +1,16 @@
 /*
  * lcd.h - LCD 16x2 (HD44780)
  *
- * Mac dinh LCD_USE_I2C = 1: giao tiep I2C (PCF8574) qua TWI phan cung:
+ * Mac dinh LCD_USE_I2C = 0: LCD song song 8 bit cam thang vao J7:
+ *   RS=PD6, RW=PD5 (luon = 0), E=PD7, D0..D7=PC0..PC7.
+ *   LCD chiem het Port C -> khong noi cam bien hay thiet bi nao khac vao J5.
+ *
+ * Neu dung LCD gan module I2C (PCF8574), bien dich voi -DLCD_USE_I2C=1
+ * (tools/build.ps1 -LcdI2C), giao tiep qua TWI phan cung:
  *   SCL = PC0 (J5 chan 1), SDA = PC1 (J5 chan 2), VCC = 5V (J8-4), GND = 0V (J8-6).
  *   Tu dong do dia chi 0x27 / 0x3F (va 0x20..0x27, 0x38..0x3F), bat san den nen.
- *   Rut jumper JP2 khi dung LCD de LED 7 thanh khong tai len bus I2C.
  *
- * Neu dung LCD song song 8 bit cam thang vao J7, bien dich voi -DLCD_USE_I2C=0:
- *   J7: RS=PD6, RW=PD5 (luon = 0), E=PD7, D0..D7=PC0..PC7.
+ * Ca hai cach deu phai rut jumper JP2 (LED 7 thanh dung chung Port C).
  */
 #ifndef LCD_H
 #define LCD_H
@@ -16,7 +19,7 @@
 #include <avr/pgmspace.h>
 
 #ifndef LCD_USE_I2C
-#define LCD_USE_I2C 1
+#define LCD_USE_I2C 0
 #endif
 
 void lcd_init(void);

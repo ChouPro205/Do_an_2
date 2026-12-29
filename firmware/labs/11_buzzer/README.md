@@ -22,7 +22,6 @@ powershell -ExecutionPolicy Bypass -File tools\flash.ps1 firmware\labs\11_buzzer
 
 ## Kết quả trên KIT
 
-- Ngày thử:
-- Kết quả: ☐ chạy đúng như mô tả
-- Nhận xét / lỗi gặp phải:
-- Minh chứng (ảnh / video):
+- Chưa thử trên KIT vì không có còi và transistor.
+- Mô phỏng Proteus 29/12/2026: ☑ giữ B1, B2, B3 thì tần số ở PD4 là 262, 294, 330 Hz; LED 7 thanh hiện 1, 2, 3.
+- Minh chứng: [ảnh](../../../simulation/anh/bai11-coi-do-262hz.png), mạch trong [simulation/](../../../simulation/README.md).
